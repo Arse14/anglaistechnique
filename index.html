@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anglais technique – Révisions</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('at_theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#1c2430;--mut:#667085;--ac:#1f6feb;--acs:#e8f0ff;--ok:#1a7f37;--oks:#dcf5e3;--ko:#c62828;--kos:#fde4e4;--bd:#d9dee6;
+--weld:#e8590c;--meca:#1f6feb;--mat:#2f9e44}
+:root[data-theme=dark]{--bg:#11151b;--card:#1a2129;--tx:#e8edf3;--mut:#9aa6b5;--ac:#6aa6ff;--acs:#1d2c44;--ok:#5fd37f;--oks:#16351f;--ko:#ff7b7b;--kos:#3d1b1b;--bd:#2c3644;--bg:#0f1318;--card:#182029}
+:root[data-theme=dark] .ill{background:#e9edf1}
+:root[data-theme=dark] main button:not(.ghost):not(.ch):not(.chip),:root[data-theme=dark] nav button.on,:root[data-theme=dark] .chip.on{color:#0b1220;font-weight:600}
+:root[data-theme=dark] nav button.on{background:var(--ac)}
+:root[data-theme=dark] nav .ns button.on{color:var(--tx);background:var(--acs)}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:999px;overflow:hidden}.seg button{background:transparent!important;color:var(--tx)!important;border-radius:0;padding:6px 14px;font-weight:400}.seg button.on{background:var(--ac)!important;color:#fff!important}
+:root[data-theme=dark] .seg button.on{color:#0b1220!important;font-weight:600}
+a{color:var(--ac)}
+.themebtn{background:transparent;border:1px solid var(--bd);color:var(--tx);border-radius:999px;padding:4px 10px;font-size:14px;margin-left:8px;vertical-align:middle}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:8px 12px}
+header h1{font-size:17px;margin:0 0 6px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+nav button{padding:6px 4px!important;text-align:center;overflow:hidden;text-overflow:ellipsis}
+nav button,.subnav button{white-space:nowrap;background:transparent;border:1px solid var(--bd);color:var(--tx);border-radius:999px;padding:6px 12px;font-size:14px}
+nav button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.subnav button.on{background:var(--tx);color:var(--card);border-color:var(--tx)}
+main{max-width:880px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:0 0 12px}
+.thead{border-top:4px solid var(--th,var(--ac))}
+h2{margin:2px 0 6px;font-size:20px}h3{margin:0 0 8px;font-size:17px}
+button,select,input{font:inherit}
+button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button:disabled{cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--th);border-radius:12px;padding:14px;cursor:pointer}
+.tile b{display:block;font-size:17px;margin-bottom:4px}.tile span{color:var(--mut);font-size:14px}
+.mut{color:var(--mut);font-size:14px}
+input[type=text],input[type=search],select{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);margin:2px 0 8px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--bd);padding:7px 6px;text-align:left;vertical-align:top;font-size:15px}
+th{color:var(--mut);font-weight:600}
+.q{font-size:18px;margin:8px 0 12px}
+.choices{display:grid;gap:8px}
+.ch{background:var(--card);color:var(--tx);border:1px solid var(--bd);text-align:left}
+.ch.good{background:var(--oks);border-color:var(--ok)}.ch.bad{background:var(--kos);border-color:var(--ko)}
+.fb{margin-top:10px;padding:10px;border-radius:8px}.fb.good{background:var(--oks)}.fb.bad{background:var(--kos)}
+.tag{background:var(--acs);border-radius:6px;padding:1px 7px;font-size:13px}
+.mrow{display:grid;grid-template-columns:1fr 200px 26px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--bd)}
+.mrow select{margin:0}
+@media(max-width:560px){.mrow{grid-template-columns:1fr 26px}.mrow>div{grid-column:1/3}nav button{font-size:13px!important}}
+.chip{background:var(--acs);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:5px 9px;margin:3px}
+.chip.on{background:var(--ac);color:#fff}
+.ans{min-height:44px;border:1px dashed var(--bd);border-radius:8px;padding:4px;margin:8px 0}
+.res{margin-top:8px;font-weight:600}
+.flash{min-height:160px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;cursor:pointer;background:var(--acs);border-radius:12px;padding:16px;margin-top:8px}
+ul.tree,ul.tree ul{list-style:none;padding-left:18px;margin:4px 0;border-left:2px solid var(--bd)}
+ul.tree{border:0;padding:0}
+.tn{display:inline-block;background:var(--acs);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;margin:2px 0;cursor:pointer}
+.mask .tn.q:not(.rev){color:transparent;user-select:none}
+.sec li{margin:4px 0}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--th,var(--ok))}
+.cz{padding:9px 0;border-bottom:1px solid var(--bd);line-height:2.1}
+.czi{border:0;border-bottom:2px solid var(--ac);background:var(--acs);color:var(--tx);border-radius:4px 4px 0 0;padding:1px 4px;margin:0 2px}
+.czi.good{border-color:var(--ok);background:var(--oks)}.czi.bad{border-color:var(--ko);background:var(--kos)}
+ol.plan li{margin:5px 0}
+.fcw{overflow-x:auto;margin:8px 0;padding-bottom:4px}.fc{position:relative;margin:0 auto}.fc svg{position:absolute;left:0;top:0}.fc line{stroke:var(--mut);stroke-width:1.3}
+.fcb{position:absolute;background:var(--card);border:1.5px solid var(--bd);border-radius:6px;padding:5px 4px;text-align:center;font-size:14px;display:flex;flex-direction:column;justify-content:center;gap:2px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.fcb.it{background:var(--bg)}
+.fci{width:100%;font:inherit;font-size:13px;text-align:center;border:0;border-bottom:2px solid var(--ac);background:var(--acs);color:var(--tx);border-radius:4px 4px 0 0;padding:2px}
+.fci.good{border-color:var(--ok);background:var(--oks)}.fci.bad{border-color:var(--ko);background:var(--kos)}
+textarea{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit;resize:vertical}
+.ill{width:100%;max-width:260px;height:auto;display:block;background:#f4f6f8;border-radius:10px}
+.qimg .ill{max-width:320px;margin:4px 0 10px}
+td .ill{max-width:110px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.gal .card{margin:0}.gal .ill{max-width:none}
+.figs{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}.figs figure{margin:0;flex:1 1 140px;max-width:210px}.figs figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:3px}
+.shrow{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.shrow .ill{max-width:200px}.shrow>div{flex:1 1 260px}
+nav .ns,nav .ns-x{display:none}
+.side-title{display:none}
+@media(min-width:900px){
+ body{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+ header{position:sticky;top:0;height:100vh;overflow-y:auto;border-bottom:0;border-right:1px solid var(--bd);padding:18px 14px}
+ header h1{font-size:19px;margin-bottom:16px}
+ nav{display:flex!important;flex-direction:column;gap:4px}
+ nav button{text-align:left!important;border:0!important;border-radius:8px!important;padding:9px 12px!important;font-size:15px!important}
+ nav button:hover{background:var(--acs)}
+ nav .ns-x{display:block}
+ nav .ns{display:block;margin:0 0 6px 14px;padding-left:8px;border-left:2px solid var(--bd)}
+ nav .ns button{width:100%;font-size:14px!important;padding:6px 10px!important;color:var(--mut)}
+ nav .ns button.on{background:var(--acs);color:var(--tx);font-weight:600}
+ .side-title{display:block;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 4px 12px}
+ .subnav{display:none}
+ main{max-width:1150px;width:100%;padding:24px 32px}
+ h2{font-size:24px}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .choices{grid-template-columns:1fr 1fr}
+ .mrow{grid-template-columns:1fr 300px 30px}
+ .course{display:grid;grid-template-columns:1fr 1fr;gap:12px}.course .card{margin:0}
+ .flash{min-height:240px;font-size:32px}
+ .twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.twocol>.card{margin:0}
+}
+</style>
+</head>
+<body>
+<header><h1>🔧 Anglais technique – Révisions <button class="themebtn" id="thb" onclick="toggleTheme()" title="Thème clair / sombre"></button></h1><nav id="nav"></nav></header>
+<main id="app"></main>
+<script>
+'use strict';
+/* =========================================================
+   DONNÉES  — [anglais, français]
+   ========================================================= */
+const LEX_MECA = [
+["Additive manufacturing","fabrication additive"],["Blow molding","moulage par soufflage"],
+["Casting","moulage par coulée ; pièce coulée, pièce de fonderie"],["Cold working","écrouissage"],
+["Compression molding","moulage par compression"],["Cross section","section transversale"],
+["Die casting","moulage sous pression, moulage en coquille, moulage mécanique"],["Drag mould / drag mold","partie dessous du moule"],
+["Drilling","perçage"],["Forging","forgeage"],["Forming","formage"],["Hot working","formage à chaud"],
+["I-beam","poutre en I, poutrelle en I"],["Injection molding","moulage par injection"],
+["Investment casting","moulage à la cire, moulage à modèle perdu"],["Joining","assemblage des métaux"],
+["Laser sintering","frittage au laser"],["Machining","usinage"],["Milling","fraisage"],
+["Recrystallization","recristallisation"],["Reaming","alésage"],["Roller","lamineur"],["Rolling","laminage"],
+["Sand casting","moulage en sable"],["Start up cost","coût de démarrage"],["Tooling","outillage"],
+["Top die","matrice supérieure"],["Bottom die","matrice inférieure"],["Thermoset plastic","plastique thermodurci"],
+["Thermoset resin","résine thermodurcissable"],["Turning","tournage"],["Vat photopolymerization","photopolymérisation en cuve"],
+["Extrusion","extrusion"],["Tight tolerance","tolérance serrée"],["Time-consuming","qui prend du temps"],
+["Dovetail","queue d'aronde"],["Lug / ear","anneau de levage, oreille"],["Fillet","congé"],["T-slot","rainure en T"],
+["Blind hole","trou borgne"],["Rib","nervure"],
+["Machined features","formes d'usinage"],["Boss","bossage"],["Keyway","rainure de clavette (intérieure)"],["Keyseat","rainure de clavette (sur arbre)"],
+["Chamfer","chanfrein"],["Bevel","chanfrein (soudage)"],["Through hole","trou débouchant"],["Counterbore","chambrage, lamage"],
+["Groove","rainure, gorge"],["V-groove","rainure en V"],["Round","arrondi"],["Countersink","fraisure"],["Spline","cannelure"],["Spotface","lamage peu profond"],
+["Lump","morceau, bloc sans forme précise"],["Surface finish","état de surface"],["Production run","série de production"],
+["Selective laser sintering","frittage sélectif par laser"]
+];
+const LEX_MAT = [
+["Strength","résistance"],["Toughness","ténacité"],["Stiffness","rigidité"],["Brittleness","fragilité"],
+["Hardness","dureté"],["Ductility","ductilité"],["Elasticity","élasticité"],["Conductivity","conductivité"],
+["Malleability","malléabilité"],["Plasticity","plasticité"],
+["BCC (body-centered cubic)","cubique centré"],["FCC (face-centered cubic)","cubique à faces centrées"],["HCP (hexagonal close-packed)","hexagonal compact"],
+["Ferrous metals","métaux ferreux"],["Non-ferrous metals","métaux non ferreux"],["Light metals","métaux légers"],["Heavy metals","métaux lourds"],
+["Steel","acier"],["Cast iron","fonte"],["Stainless steel","acier inoxydable"],["Clay","argile"],["Concrete","béton"],["Fiber glass","fibre de verre"],
+["Amber","ambre"],["Wool","laine"],["Silk","soie"],["Organic","organique"],["Inorganic","inorganique"],
+["Oxidation","oxydation"],["Corrosion resistance","résistance à la corrosion"],["Salinity","salinité"],["Acidity","acidité"],
+["Amorphous","amorphe"],["Strain hardening","écrouissage"],["Thermoplastic","thermoplastique"],["Thermoset","thermodurcissable"],
+["Plastic deformation","déformation plastique"],["Elastic deformation","déformation élastique"],
+["Manufacturing","fabrication"],["Lattice","réseau cristallin"],["Grain boundary","joint de grains"],["Polycrystalline","polycristallin"],
+["Packing factor","compacité"],["Vacancy defect","défaut lacunaire (lacune)"],["Self-interstitial defect","défaut auto-interstitiel"],
+["Interstitial impurity","impureté interstitielle"],["Substitutional impurity","impureté de substitution"],
+["Edge dislocation","dislocation coin"],["Screw dislocation","dislocation vis"],["Springback","retour élastique"],
+["Annealing","recuit"],["Quenching","trempe"],["Tempering","revenu"],["Alloying","mise en alliage"],["Nucleation","germination, nucléation"],
+["Monomer","monomère"],["Matrix phase","phase matrice"],["Dispersed phase","phase dispersée (renfort)"],["Carbon fiber","fibre de carbone"],
+["Plain weave","tissage toile (taffetas)"],["Twill weave","tissage sergé"],["Satin weave","tissage satin"],["Honeycomb weave","tissage nid d'abeille"],
+["Tensile strength","résistance à la traction"],["Strength-to-weight ratio","rapport résistance/poids"],["Thermal expansion","dilatation thermique"],
+["Melting point","point de fusion"],["Density","masse volumique"],["Titanium","titane"],["Copper","cuivre"],["Manganese","manganèse"]
+];
+const LEX_WELD = [
+["Welding","soudage"],["Base metal","métal de base"],["As-welded","brut de soudage"],["Heat affected zone (HAZ)","zone affectée thermiquement (ZAT)"],
+["Seal weld","soudure d'étanchéité"],["Tack weld","point de soudure (pointage)"],["Design temperature","température de calcul"],
+["Plug weld","soudure en bouchon"],["Weld root","racine de soudure"],["Butt weld","soudure bout à bout"],["Fillet weld","soudure d'angle"],
+["Flux","flux (décapant)"],["Corrosion allowance","surépaisseur de corrosion"],["Liquid penetrant examination","contrôle par ressuage"],
+["Retainer","support de soudage (dispositif de retenue)"],["Filler metal","métal d'apport"],["Pass","passe"],["Preheating","préchauffage"],
+["Weldment","assemblage soudé"],["Weld pool","bain de fusion"],["Shielding gas","gaz de protection"],
+["Procedure qualification","qualification de mode opératoire"],["Material test report","certificat matière (rapport d'essais)"],
+["Lap joint","joint à recouvrement"],["Non-destructive examination","contrôle non destructif (CND)"],["Crack","fissure"],
+["Welding arc","arc de soudage"],["Molten metal","métal fondu"]
+];
+const LEX = [].concat(LEX_MECA.map(x=>[x[0],x[1],'meca']),LEX_MAT.map(x=>[x[0],x[1],'mat']),LEX_WELD.map(x=>[x[0],x[1],'weld']));
+
+const PROP_DEFS = {
+a:"The ability of a metal or shape to resist elastic deformation.",
+b:"The ability of a metal to absorb energy and deform plastically before fracturing.",
+c:"The ability of a material to stretch under tensile stress.",
+d:"The ability of a material to resist external forces.",
+e:"The ability of a material to return to its original form after the load has been removed.",
+f:"The ability of a material to deform and change shape under compressive stress.",
+g:"The property of a material to not deform under loads, but to break suddenly.",
+h:"The ability of a metal to resist being permanently deformed.",
+i:"The ability of a material to conduct heat or electricity.",
+j:"The quality of a material such that it can be deformed without breaking."};
+const PROPS = [["Strength","d","résistance"],["Toughness","b","ténacité"],["Stiffness","a","rigidité"],["Brittleness","g","fragilité"],["Hardness","h","dureté"],
+["Ductility","c","ductilité"],["Elasticity","e","élasticité"],["Conductivity","i","conductivité"],["Malleability","f","malléabilité"],["Plasticity","j","plasticité"]];
+
+const SHAPES = [
+{n:1,k:'boss',t:"Boss",fr:"bossage",alt:["boss","a boss"],w:1,a:"A raised area machined or created on a part to improve the part's strength or to facilitate the alignment or fastening at the time of assembly"},
+{n:2,k:'keyway',t:"Keyway",fr:"rainure de clavette (intérieure ; sur un arbre : keyseat)",alt:["keyway","key way","keyseat","key seat"],a:"A narrow groove cut into a shaft to accommodate a key"},
+{n:3,k:'chamfer',t:"Chamfer",fr:"chanfrein (les soudeurs disent bevel)",alt:["chamfer","bevel"],w:1,a:"The sloped surface cut on the angular edge of a machined part"},
+{n:4,k:'through',t:"Through hole",fr:"trou débouchant",alt:["through hole","through-hole"],a:"A machined hole that extends completely through a part"},
+{n:5,k:'cbore',t:"Counterbore",fr:"chambrage, lamage",alt:["counterbore","counter bore"],a:"A cylindrical recess machined around a hole, typically to admit a screw so it sits flush with a surface"},
+{n:6,k:'vgroove',t:"V-groove",fr:"rainure en V, gorge (groove = rainure)",alt:["v-groove","v groove","groove"],a:"A depression in a part with a uniform cross-section along its length and it is far longer than it is wide or deep"},
+{n:7,k:'round',t:"Round",fr:"arrondi (extérieur ; le congé intérieur = fillet)",alt:["round","rounded edge","a round"],a:"A partially circular surface destined to remove sharp edges"},
+{n:8,k:'csink',t:"Countersink",fr:"fraisure",alt:["countersink","counter sink"],a:"An enlargement at the top part of a hole for recessing a flat-head screw"},
+{n:9,k:'spline',t:"Spline",fr:"cannelure",alt:["spline","splines"],a:"A gear-like serrated surface on a shaft"},
+{n:10,k:'spotface',t:"Spotface",fr:"lamage peu profond",alt:["spotface","spot face"],w:1,a:"A shallow cylindrical recess machined on a part to offer a flat circular face against which to seat a fastener"},
+{n:11,k:'dovetail',t:"Dovetail",fr:"queue d'aronde",alt:["dovetail"],a:"A slot of any width and depth that has angled sides"},
+{n:12,k:'lug',t:"Lug / ear",fr:"anneau de levage, oreille",alt:["lug","ear","lug / ear","lug or ear"],a:"A part projecting out from the body of a piece"},
+{n:13,k:'fillet',t:"Fillet",fr:"congé",alt:["fillet"],w:1,a:"A small radius formed between the inside of two surfaces"},
+{n:14,k:'tslot',t:"T-slot",fr:"rainure en T",alt:["t-slot","t slot"],a:"A slot of any dimension to resemble a “T”"},
+{n:15,k:'hole',t:"Blind hole",fr:"trou borgne",alt:["blind hole"],a:"A hole that does not go all the way through a part"},
+{n:16,k:'rib',t:"Rectangular rib",fr:"nervure rectangulaire",alt:["rectangular rib","rib"],w:1,a:"A small metal projection that connects a part of a cross-sectional area to an area of greater load-bearing strength"}
+];
+
+// [terme, définition, 1 = définition rédigée par l'appli]
+const VIDEO = [
+["Lump","A small piece of something solid, without a particular shape.",0],
+["Amorphous","A solid whose atoms are not arranged in a regular, ordered (crystalline) pattern.",1],
+["Recrystallization","The formation of new, strain-free grains in a metal when it is heated (annealed).",1],
+["Blow molding","A process that forms hollow plastic parts by inflating heated plastic against the walls of a mold.",1],
+["Strain hardening","The strengthening of a metal by plastic deformation (cold working).",1],
+["Thermoset","A plastic that sets permanently when heated and cannot be softened again.",1],
+["I-beam","A structural beam whose cross section is shaped like the letter “I”.",1],
+["Surface finish","The texture or smoothness of the surface of a manufactured part.",1],
+["Plastic deformation","A permanent change in the shape or size of a solid body without fracture resulting from the application of sustained stresses beyond the elastic limit.",0],
+["Thermoplastic","A plastic that softens when heated and hardens when cooled, and can be remelted.",1],
+["Production run","The continuous period of time during which a factory or a machine operates.",0],
+["Selective laser sintering","A technique that uses a laser as the power source to sinter powder material, typically nylon or polyamide, aiming at points in space defined by a 3D model, building the material together to create a solid structure.",0]
+];
+
+const WELD = [
+["base metal","The metal to be welded."],
+["as-welded","The condition of weld metal prior to any mechanical treatment."],
+["heat affected zone","The portion of the base metal which has not been melted, but whose mechanical properties have been altered by the heat of welding or cutting."],
+["seal weld","Weld used primarily to obtain tightness."],
+["tack weld","A weld made to hold parts of a weldment in proper alignment until final welds are made."],
+["design temperature","The maximum metal temperature expected under operating conditions."],
+["plug weld","A circular weld made through a hole in one member of a lap joint."],
+["weld root","The area where the back of the weld meets the base metal surface."],
+["butt weld","A weld joining two members laying in the same plane."],
+["fillet weld","A weld of approximately triangular cross section joining two surfaces at right angles to each other."],
+["flux","A material used to prevent oxidation and facilitate the removal of undesirable surface substances."],
+["corrosion allowance","An increase in thickness which is added to the design thickness to prevent thinning by corrosion, erosion or mechanical abrasion."],
+["liquid penetrant examination","A method of non-destructive examination. Typical discontinuities found with this method are cracks and laminations."],
+["retainer","Nonconsumable material, metallic or non-metallic, which is used to contain or shape molten weld metal."],
+["filler metal","Material added in making a weld."],
+["pass","A single progression of a welding operation along a joint."],
+["preheating","The application of heat to the base metal immediately before the start of a welding operation."],
+["weldment","An assembly whose constituent parts are joined by welding."],
+["weld pool","The localized area of molten metal that forms when the welding arc melts the base material and the filler metal."],
+["shielding gas","The protective gas used to prevent atmospheric contamination of the weld pool."],
+["procedure qualification","The demonstration that welds made by a specific procedure can meet code standards."],
+["material test report","A document on which the material manufacturer records the results of test examinations or treatments required by the material specification."]
+];
+
+const CATS = ["Ferrous metals","Light metals (non-ferrous)","Heavy metals (non-ferrous)","Natural polymers","Synthetic polymers","Ceramics","Composites"];
+const CLASS = [["Steel",0],["Cast iron",0],["Aluminium",1],["Titanium",1],["Manganese",2],["Copper",2],["Nickel",2],
+["Amber",3],["Wool",3],["Silk",3],["Cellulose",3],["Nylon",4],["PVC",4],["Polystyrene",4],["Silicone",4],
+["Glass",5],["Clay",5],["Concrete",6],["Fiber glass",6]];
+// [libellé, caché en mode « à trous », enfants]
+const TREE = ["Materials",0,[
+ ["Metals",0,[["Ferrous",1,["Steel","Cast iron"]],["Non-ferrous",1,[["Light metals",0,["Aluminium","Titanium"]],["Heavy metals",1,["Manganese","Copper","Nickel"]]]]]],
+ ["Non metals",0,[
+   ["Organic",1,[["Polymers",0,[["Natural",1,["Amber","Wool","Silk","Cellulose"]],["Synthetic",1,["Nylon","PVC","Polystyrene","Silicone"]]]]]],
+   ["Inorganic",1,[["Ceramics",0,["Glass","Clay"]]]],
+   ["Composite",1,["Concrete","Fiber glass"]]]]
+]];
+const CHEM = ["Oxidation","Corrosion resistance","Salinity","Acidity"];
+
+// ★ = complété par l'appli
+const PROC = [
+{n:"Forging",fr:"forgeage",adv:["Improved mechanical properties"],dis:["Difficult to achieve tight tolerances"]},
+{n:"Extrusion",fr:"extrusion",adv:["Excellent surface finish"],dis:["★ Constant cross section only (profiles)"]},
+{n:"Rolling",fr:"laminage",adv:["Improved mechanical properties","Can be automated"],dis:["Only suitable for large production runs"]},
+{n:"Die casting",fr:"moulage sous pression",adv:["Good surface finish","Achieves very tight tolerances"],dis:["Tooling cost can be high"]},
+{n:"Sand casting",fr:"moulage en sable",adv:["Complex shapes"],dis:["Poor surface finish"]},
+{n:"Investment casting",fr:"moulage à la cire perdue",adv:["Achieves tight tolerances","Complex shapes"],dis:["Time-consuming process"]},
+{n:"Injection molding",fr:"moulage par injection",adv:["★ Complex shapes, fast cycles"],dis:["Only suitable for large production runs"]},
+{n:"Compression molding",fr:"moulage par compression",adv:["Relatively cheap","Suitable for small production runs"],dis:["Not suitable for complex designs"]}
+];
+
+// Fiche de cours (PowerPoint « EZ – Material properties »)
+const COURSE = [
+["1. Bases",["Manufacturing is the process of converting some materials into a part or product.","A material is a substance or mixture of substances that constitutes an object.","The 4 main categories of engineering materials: metals, polymers, ceramics and composites."]],
+["2. Les 3 catégories de propriétés",["Mechanical: elasticity, plasticity, ductility, malleability, strength, toughness, hardness, stiffness, brittleness.","Physical: density, conductivity, melting point, boiling point, thermal conductivity, thermal expansion.","Chemical: acidity, pH, salinity, oxidation states, chemical stability, reactivity, radioactivity, corrosivity."]],
+["3. Ferrous / non-ferrous",["Ferrous: the main constituent is iron (cast iron, low/medium/high-carbon steel, tool steel, stainless steel).","Non-ferrous: no iron in appreciable amounts (copper, aluminum, nickel, titanium, chromium, lead, lithium, zinc, manganese, magnesium, gold, silver, molybdenum).","Non-ferrous metals have good rusting and corrosion resistance."]],
+["4. Structure cristalline",["Amorphous materials (e.g. glass): atoms arranged randomly. Metals: crystalline structure, a 3D array called a lattice, with a regular repeating configuration.","BCC (body-centered cubic): 1 atom at each corner + 1 at the center. Iron, chromium, molybdenum. Packing factor 68%.","FCC (face-centered cubic): 1 atom at each corner + 1 at the center of each face. Aluminum, nickel, copper. Packing factor 74%.","HCP (hexagonal close-packed): 3 layers; top and bottom layers = 6 corner atoms + 1 center atom; middle layer = 3 atoms. Titanium, magnesium, cobalt, zinc. Packing factor 74%.","Most ductile of the three: FCC (the slide asks the question; this is the standard answer)."]],
+["5. Défauts cristallins",["Imperfection is not always undesirable: it helps us deform the metal and turn it into a useful product.","Point defects: vacancy (missing atom), self-interstitial (same atom in a gap), interstitial impurity (foreign atom in a gap), substitutional impurity (foreign atom replaces an original atom).","Linear defects: edge dislocation (extra half-plane of atoms), screw dislocation (spiral path, like a screw thread)."]],
+["6. Déformation",["Elastic deformation is reversible: it disappears when the load is removed (atomic bonds are only stretched).","Plastic deformation is irreversible (bonds are broken and new ones are formed).","Springback: elastic recovery, the material partially returns to its original shape."]],
+["7. Grains et traitements",["Solidification of molten metal creates grains. A collection of grains = polycrystalline. The smaller the grain size, the stronger the material.","Rapid cooling gives smaller grains than slow cooling (nucleation).","Alloying: nickel in stainless steel improves ductility, formability and weldability; chromium improves corrosion resistance; carbon strengthens iron.","Annealing: makes steel more ductile and malleable, removes internal stresses.","Quenching: rapid cooling, very hard but brittle. Steel: grain size decreases; aluminum: grain size increases.","Tempering: reheating the quenched metal to a lower temperature to increase toughness and lessen brittleness.","Strain hardening: strengthening a metal by deforming it (rolling, forging)."]],
+["8. Polymères et plastiques",["Polymers: large molecular chains made by bonding smaller units called monomers.","Natural: silk, amber, wool. Synthetic: nylon, polystyrene, silicone, PVC.","Thermoplastics soften when heated; thermosets harden when heated. All plastics are man-made and consist of carbon and hydrogen."]],
+["9. Composites et fibre de carbone",["A composite is made by combining two or more different materials. Most common: carbon fiber and fiberglass.","Two constituents: the dispersed phase (reinforcement: fiber, ceramic or metal) and the matrix phase (continuous body that encloses it).","Carbon fiber: exceptionally strong, stiff and lightweight. High stiffness, high tensile strength, high strength-to-weight ratio, strong chemical resistance, high-temperature tolerance, low thermal expansion.","Manufacturing: 1 preparing the precursor (≈90% from PAN, polyacrylonitrile) → 2 stabilizing and carbonizing → 3 treating the fiber surface → 4 sizing the fibers.","Weaves: plain (checkerboard, symmetrical), twill (pliable, intricate contours), satin (smooth, high formability but low stability), honeycomb (hexagonal, adds strength and rigidity)."]]
+];
+
+const COURSE_FIG={3:[['bcc','BCC'],['fcc','FCC'],['hcp','HCP']],4:[['vac','Vacancy'],['self','Self-interstitial'],['iimp','Interstitial impurity'],['simp','Substitutional impurity'],['edge','Edge dislocation']],6:[['grslow','Slow cooling → big grains'],['grfast','Rapid cooling → small grains']],8:[['plain','Plain'],['twill','Twill'],['satin','Satin'],['honey','Honeycomb']]};
+// [énoncé, réponse, groupe (distracteurs pris dans le groupe), distracteurs supplémentaires]
+const COURSEQ = [
+["One atom at each corner of the cube and one atom at the center.","BCC","lat"],
+["One atom at each corner of the cube and one at the center of each face.","FCC","lat"],
+["Three layers of atoms: 6 corner atoms and 1 center atom on top and bottom, 3 atoms in the middle layer.","HCP","lat"],
+["Iron, chromium and molybdenum are packed this way (packing factor 68%).","BCC","lat"],
+["Aluminium, nickel and copper are packed this way (packing factor 74%).","FCC","lat"],
+["Titanium, magnesium, cobalt and zinc are packed this way (packing factor 74%).","HCP","lat"],
+["Which of the 3 lattice structures is the most ductile?","FCC","lat"],
+["An atom is missing from the lattice.","Vacancy defect","def"],
+["An atom of the same material occupies the gap between the existing atoms.","Self-interstitial defect","def"],
+["An atom of a dissimilar material occupies an interstitial position.","Interstitial impurity","def"],
+["An atom of a different material replaces one of the original atoms of the host lattice.","Substitutional impurity","def"],
+["An extra plane of atoms squeezes into the lattice and stops halfway.","Edge dislocation","def"],
+["Half of the atoms penetrate the other half along a spiral path, like the thread of a screw.","Screw dislocation","def"],
+["Symmetrical appearance with a small checkerboard pattern.","Plain weave","weave"],
+["More pliable, can be shaped to intricate contours.","Twill weave","weave"],
+["Smooth appearance, but low stability because of its high formability.","Satin weave","weave"],
+["Hexagonal pattern that enhances the material’s strength and rigidity.","Honeycomb weave","weave"],
+["Makes steel more ductile and malleable and removes internal stresses.","Annealing","heat"],
+["Rapid cooling of a hot metal: very hard but brittle.","Quenching","heat"],
+["Reheating the quenched metal at a lower temperature to increase its toughness.","Tempering","heat"],
+["Adding elements (e.g. nickel, chromium, carbon) to change a metal’s properties.","Alloying","heat"],
+["Strengthening a metal by deforming it (rolling, forging).","Strain hardening","heat"],
+["They soften when heated.","Thermoplastics","plas",["Composites","Ceramics","Thermosets"]],
+["They harden when heated.","Thermosets","plas",["Composites","Ceramics","Thermoplastics"]],
+["The reinforcement of a composite (fiber, ceramic or metal).","Dispersed phase","x",["Matrix phase","Grain boundary","Monomer"]],
+["The continuous body of a composite that encloses the dispersed phase.","Matrix phase","x",["Dispersed phase","Grain boundary","Monomer"]],
+["Density, conductivity, melting point and thermal expansion are…","Physical properties","x",["Mechanical properties","Chemical properties","Thermal properties"]],
+["Elasticity, plasticity, ductility, hardness and stiffness are…","Mechanical properties","x",["Physical properties","Chemical properties","Thermal properties"]],
+["Acidity, pH, salinity and oxidation states are…","Chemical properties","x",["Mechanical properties","Physical properties","Thermal properties"]],
+["The process of converting some materials into a part or product.","Manufacturing","x",["Machining","Forming","Casting"]],
+["A substance or mixture of substances that constitutes an object.","Material","x",["Alloy","Composite","Polymer"]],
+["The main constituent of ferrous metals.","Iron","x",["Copper","Aluminium","Nickel"]],
+["Metals or alloys that do not contain iron in appreciable amounts.","Non-ferrous metals","x",["Ferrous metals","Amorphous metals","Composite metals"]],
+["Reversible deformation that disappears when the load is removed.","Elastic deformation","x",["Plastic deformation","Springback","Strain hardening"]],
+["Irreversible deformation: bonds are broken and new ones are formed.","Plastic deformation","x",["Elastic deformation","Springback","Recrystallization"]],
+["Phenomenon illustrating elastic recovery: the material partially returns to its original shape.","Springback","x",["Quenching","Annealing","Strain hardening"]],
+["A material made up of a collection of grains.","Polycrystalline","x",["Amorphous","Monocrystalline","Thermoset"]],
+["The smaller the grain size, the … the material.","stronger","x",["weaker","more brittle","more ductile"]],
+["Which cooling gives smaller grains?","Rapid cooling","x",["Slow cooling","Both give the same grain size","Neither affects grains"]],
+["Large molecular chains made by bonding smaller units called monomers.","Polymers","x",["Ceramics","Composites","Alloys"]],
+["Natural polymers.","Silk, amber, wool","x",["Nylon, PVC, silicone","Steel, copper, nickel","Glass, clay, concrete"]],
+["Synthetic polymers.","Nylon, polystyrene, silicone, PVC","x",["Silk, amber, wool","Glass, clay","Aluminium, titanium"]],
+["All plastics are man-made and consist of…","carbon and hydrogen","x",["iron and oxygen","silicon and carbon","nitrogen and sulfur"]],
+["A material created by combining two or more different materials.","Composite","x",["Alloy","Ceramic","Polymer"]],
+["The most common composite materials.","Carbon fiber and fiberglass","x",["Concrete and glass","Steel and nylon","Wool and silk"]],
+["Almost 90% of carbon fibers are derived from…","Polyacrylonitrile (PAN)","x",["Polystyrene","PVC","Silicone"]],
+["Last step of carbon fiber manufacturing.","Sizing the fibers","x",["Preparing the precursor","Stabilizing and carbonizing","Treating the fiber surface"]],
+["High stiffness, high tensile strength, high strength-to-weight ratio, low thermal expansion.","Carbon fiber","x",["Cast iron","Polystyrene","Clay"]],
+["Nickel is added to stainless steel to improve its…","ductility, formability and weldability","x",["corrosion resistance","electrical conductivity","density"]],
+["Chromium is added to stainless steel to enhance its…","corrosion resistance","x",["ductility","weldability","density"]],
+["Carbon is added to iron to enhance its…","strength","x",["ductility","corrosion resistance","conductivity"]],
+["Quenching aluminum has what effect on grain size?","It increases it","x",["It reduces it","No effect","It removes grain boundaries"]],
+["Why is imperfection in a crystal not always undesirable?","It helps us deform the metal and turn it into a useful product","x",["It makes the metal brittle","It increases the density","It prevents any forming"]]
+];
+
+// Phrases à trous : [mot] ; plusieurs réponses acceptées séparées par |
+const CLOZE = {
+weld:[
+"The [base] metal is the metal to be welded.",
+"The heat [affected] zone has not been melted, but its mechanical properties have been altered by the heat.",
+"A [seal] weld is used primarily to obtain tightness.",
+"A [tack] weld holds the parts in proper alignment until the final welds are made.",
+"A [plug] weld is a circular weld made through a hole in one member of a lap joint.",
+"A [butt] weld joins two members lying in the same plane.",
+"A [fillet] weld has an approximately triangular cross section.",
+"[Flux] is used to prevent oxidation and remove undesirable surface substances.",
+"[Filler] metal is the material added in making a weld.",
+"A [pass] is a single progression of a welding operation along a joint.",
+"[Preheating] is the application of heat to the base metal just before welding.",
+"The weld [pool] is the localized area of molten metal formed by the welding arc.",
+"The [shielding] gas prevents atmospheric contamination of the weld pool.",
+"Liquid [penetrant] examination is a non-destructive method that finds cracks and laminations.",
+"A [weldment] is an assembly whose constituent parts are joined by welding.",
+"The corrosion [allowance] is an extra thickness added to prevent thinning by corrosion.",
+"The [design] temperature is the maximum metal temperature expected under operating conditions.",
+"Procedure [qualification] demonstrates that welds made by a specific procedure meet code standards."
+],
+meca:[
+"[Drilling] = perçage, [milling] = fraisage, [turning] = tournage, [reaming] = alésage.",
+"[Forging] and [rolling] improve the mechanical properties of a metal.",
+"Sand casting allows complex shapes but gives a [poor] surface finish.",
+"Investment casting achieves tight [tolerances|tolerance] but it is a [time-consuming|time consuming] process.",
+"Die casting gives a good surface [finish] but the [tooling] cost can be high.",
+"Compression molding is relatively [cheap] and suitable for [small] production runs.",
+"Injection molding is only suitable for [large] production runs.",
+"A [blind] hole does not go all the way through a part.",
+"A [dovetail] is a slot of any width and depth that has angled sides.",
+"A [fillet] is a small radius formed between the inside of two surfaces.",
+"A [lug|ear] is a part projecting out from the body of a piece.",
+"A [lump] is a small piece of something solid, without a particular shape.",
+"A production [run] is the continuous period during which a factory or a machine operates.",
+"Selective laser [sintering] uses a laser to sinter powder material.",
+"[Additive] manufacturing = fabrication additive ; [cold] working = écrouissage.",
+"Top [die] = matrice supérieure ; bottom die = matrice inférieure."
+],
+mat:[
+"Manufacturing is the process of [converting] some materials into a part or product.",
+"The four main categories of engineering materials are metals, [polymers], ceramics and [composites].",
+"The three categories of material properties are mechanical, [physical] and [chemical].",
+"In ferrous metals, the main constituent is [iron].",
+"Non-ferrous metals have good rusting and [corrosion] resistance.",
+"Metals have a [crystalline] structure, whereas glass is [amorphous].",
+"In a metal, atoms are arranged in a 3D array called a [lattice].",
+"BCC stands for body-centered [cubic] ; its packing factor is [68] %.",
+"FCC stands for [face]-centered cubic ; HCP stands for hexagonal [close]-packed.",
+"A [vacancy] defect occurs when an atom is missing from the lattice.",
+"Linear defects include [edge] dislocations and [screw] dislocations.",
+"Elastic deformation is [reversible], whereas plastic deformation is [irreversible].",
+"[Springback] is a phenomenon that illustrates elastic recovery.",
+"The smaller the grain size, the [stronger] the material.",
+"[Quenching] is rapid cooling ; [tempering] is reheating to increase toughness.",
+"[Annealing] makes steel more ductile and malleable and removes internal stresses.",
+"Thermoplastics [soften] when heated, whereas thermosets [harden] when heated.",
+"Polymers are made by bonding smaller units called [monomers|monomer].",
+"A composite consists of a [dispersed|reinforcement] phase and a [matrix] phase.",
+"Almost 90% of carbon fibers are derived from [PAN|polyacrylonitrile]."
+]};
+
+/* =========================================================
+   OUTILS
+   ========================================================= */
+const $=s=>document.querySelector(s);
+const app=()=>document.getElementById('app');
+const sub=()=>document.getElementById('sub')||app();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\(.*?\)/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const S={get(k,d){try{const v=localStorage.getItem('at_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('at_'+k,JSON.stringify(v))}catch(e){}}};
+function speak(t){try{const u=new SpeechSynthesisUtterance(String(t).replace(/\(.*?\)/g,''));u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function distract(items,n,bad){const seen=new Set(bad);const out=[];for(const x of shuffle(items)){if(!seen.has(x)){seen.add(x);out.push(x);if(out.length===n)break}}return out}
+function mcq(id,cat,q,answer,dis,extra){return Object.assign({id,cat,q,answer,choices:shuffle([answer].concat(dis))},extra||{})}
+const altsOf=s=>s.split(/[;,/]/).map(x=>x.trim()).filter(Boolean).concat([s]);
+
+/* =========================================================
+   QUESTIONS PAR THÈME
+   ========================================================= */
+const themeLex=th=>LEX.filter(x=>x[2]===th);
+function lexQ(th,dir){const L=themeLex(th);return L.map(([en,fr])=>{
+  if(dir==='en')return mcq('l1:'+en,'Traduction',`Traduis en français : <b>${esc(en)}</b>`,fr,distract(L.map(x=>x[1]),3,[fr]),{typed:altsOf(fr),speak:en});
+  const ens=L.filter(x=>x[1]===fr).map(x=>x[0]);
+  return mcq('l2:'+en,'Traduction',`Traduis en anglais : <b>${esc(fr)}</b>`,en,distract(L.map(x=>x[0]),3,ens),{typed:ens.flatMap(altsOf),speak:en});
+})}
+const weldQ=()=>WELD.map(([t,d])=>mcq('w:'+t,'Welding',`Quel terme ? <i>${esc(d)}</i>`,t,distract(WELD.map(x=>x[0]),3,[t]),{typed:[t],speak:t}));
+const weldRevQ=()=>WELD.map(([t,d])=>mcq('wr:'+t,'Welding',`Que signifie <b>${esc(t)}</b> ?`,d,distract(WELD.map(x=>x[1]),3,[d]),{speak:t}));
+const shapesQ=()=>SHAPES.map(s=>mcq('s:'+s.t,'Formes',`Quelle forme ? <i>${esc(s.a)}.</i>`,s.t,distract(SHAPES.map(x=>x.t),3,[s.t]),{typed:s.alt,expl:s.t+' = '+s.fr,speak:s.t}));
+function procQ(){const out=[];const clean=x=>x.replace('★ ','');PROC.forEach(p=>{
+  [['adv','avantage'],['dis','inconvénient']].forEach(([k,lab])=>p[k].forEach(a=>{const t=clean(a);
+    const bad=PROC.filter(x=>x[k].some(y=>clean(y)===t)).map(x=>x.n);
+    out.push(mcq('p'+k+':'+p.n+':'+t,'Procédés',`Quelle technique a cet <b>${lab}</b> ? <i>${esc(t)}</i>`,p.n,distract(PROC.map(x=>x.n),3,bad),{typed:[p.n]}))}))});return out}
+const videoQ=()=>VIDEO.map(([t,d])=>mcq('v:'+t,'Vidéo',`Quel terme ? <i>${esc(d)}</i>`,t,distract(VIDEO.map(x=>x[0]),3,[t]),{typed:[t],speak:t}));
+function propsQ(){const out=[];PROPS.forEach(([n,l,fr])=>{
+  out.push(mcq('p1:'+n,'Propriétés',`Quelle définition correspond à <b>${n}</b> (${fr}) ?`,PROP_DEFS[l],distract(Object.values(PROP_DEFS),3,[PROP_DEFS[l]]),{speak:n}));
+  out.push(mcq('p2:'+n,'Propriétés',`Quelle propriété ? <i>${esc(PROP_DEFS[l])}</i>`,n,distract(PROPS.map(x=>x[0]),3,[n]),{typed:[n],speak:n}));
+});return out}
+const classQ=()=>CLASS.map(([it,c])=>mcq('c:'+it,'Classification',`Dans quelle catégorie ranger <b>${it}</b> ?`,CATS[c],distract(CATS,3,[CATS[c]])));
+function courseQ(){const groups={};COURSEQ.forEach(e=>{(groups[e[2]]=groups[e[2]]||[]).push(e[1])});
+  return COURSEQ.map((e,i)=>{const [q,a,g,x]=e;let pool=(x||[]).slice();
+    if(g!=='x')pool=pool.concat(groups[g]);if(g==='lat')pool.push('Amorphous structure');
+    return mcq('k:'+i,'Cours',esc(q),a,distract(pool,3,[a]),{typed:a.length<30?[a]:null})})}
+
+const POOLS={
+ weld:{img:['Reconnaître l’image',()=>imgQ('weld')],def:['Définition → terme',weldQ],rev:['Terme → définition',weldRevQ],en:['Traduction EN → FR',()=>lexQ('weld','en')],fr:['Traduction FR → EN',()=>lexQ('weld','fr')]},
+ meca:{img:['Reconnaître l’image',()=>imgQ('meca')],shapes:['Formes d’usinage',shapesQ],proc:['Procédés : avantages / inconvénients',procQ],video:['Vocabulaire vidéo',videoQ],en:['Traduction EN → FR',()=>lexQ('meca','en')],fr:['Traduction FR → EN',()=>lexQ('meca','fr')]},
+ mat:{vq:['Questions vidéo « Engineering materials »',()=>vqQ()],img:['Reconnaître l’image',()=>imgQ('mat')],course:['Cours PowerPoint',courseQ],props:['Propriétés des matériaux',propsQ],classif:['Classification',classQ],en:['Traduction EN → FR',()=>lexQ('mat','en')],fr:['Traduction FR → EN',()=>lexQ('mat','fr')]}
+};
+function gather(th,key){
+  const ths=th==='all'?Object.keys(POOLS):[th];let list=[];
+  ths.forEach(t=>{const P=POOLS[t];if(key==='all'||key==='errors')Object.values(P).forEach(p=>{list=list.concat(p[1]())});else list=list.concat(P[key][1]())});
+  if(key==='errors'){const w=S.get('wrong',{});list=list.filter(q=>w[q.id])}
+  const seen=new Set();return list.filter(q=>!seen.has(q.id)&&seen.add(q.id));
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+const THEMES={
+ weld:{icon:'🔥',name:'Welding',full:'Vocabulaire Welding (soudage)',col:'var(--weld)',
+   desc:'22 définitions du corrigé + lexique EN/FR',
+   subs:[['lex','📖 Lexique'],['img','🖼️ Images'],['cards','🃏 Flashcards'],['match','🔗 Relier les 22 définitions'],['cloze','✏️ Phrases à trous'],['quiz','🧠 Quiz QCM'],['type','⌨️ Écrire le terme']]},
+ meca:{icon:'⚙️',name:'Méca',full:'Vocabulaire mécanique & fabrication',col:'var(--meca)',
+   desc:'Lexique des procédés, formes d’usinage, avantages/inconvénients, vidéo',
+   subs:[['lex','📖 Lexique'],['img','🖼️ Images'],['cards','🃏 Flashcards'],['shapes','📐 Formes : ordre des mots'],['proc','🏭 Procédés'],['video','🎬 Vidéo : relier'],['cloze','✏️ Phrases à trous'],['quiz','🧠 Quiz QCM'],['type','⌨️ Écrire le terme']]},
+ mat:{icon:'🧪',name:'Matériaux',full:'Science des matériaux',col:'var(--mat)',
+   desc:'Cours PowerPoint, propriétés, arbre des matériaux',
+   subs:[['course','📚 Fiche de cours'],['vq','🎬 Questions vidéo (exam)'],['img','🖼️ Images'],['props','🔗 Propriétés : relier'],['tree','🌳 Flow chart (exam)'],['cloze','✏️ Phrases à trous'],['lex','📖 Lexique'],['cards','🃏 Flashcards'],['quiz','🧠 Quiz QCM'],['type','⌨️ Écrire le terme']]}
+};
+const VIEWS={vq:viewVQ,img:th=>viewImg(th),lex:viewLex,cards:viewCards,match:viewWeldMatch,cloze:viewCloze,quiz:th=>viewQuizMenu(th,'qcm'),type:th=>viewQuizMenu(th,'saisie'),
+  shapes:viewShapes,proc:viewProc,video:viewVideo,course:viewCourse,props:viewProps,tree:viewTree};
+let CUR={th:'home'};
+function initNav(){renderNav('home')}
+function renderNav(k,sb){
+  const nw=Object.keys(S.get('wrong',{})).length;
+  $('#nav').innerHTML=`<button data-t="home" class="${k==='home'?'on':''}" onclick="go('home')">🏠 Accueil</button>`+
+  `<div class="side-title">Thèmes</div>`+
+  Object.entries(THEMES).map(([t,T])=>`<button data-t="${t}" class="${k===t?'on':''}" onclick="go('${t}')">${T.icon} ${T.name}</button>`+
+    (k===t?`<div class="ns">${T.subs.map(s=>`<button class="${s[0]===sb?'on':''}" onclick="go('${t}','${s[0]}')">${s[1]}</button>`).join('')}</div>`:'')).join('')+
+  `<div class="side-title">Entraînement</div><button class="ns-x ${k==='exam'?'on':''}" data-t="exam" onclick="go('exam')">📝 Examen blanc</button><button class="ns-x ${k==='errors'?'on':''}" data-t="errors" onclick="go('errors')">❗ Mes erreurs (${nw})</button>`;
+}
+function navOn(k,sb){renderNav(k,sb)}
+function header(title,desc,col,subsHtml){return `<div class="card thead" style="--th:${col}"><h2>${title}</h2>${desc?`<div class="mut">${desc}</div>`:''}${subsHtml||''}</div><div id="sub"></div>`}
+function go(th,sb){
+  if(th==='home'){CUR={th};navOn('home');viewHome();window.scrollTo(0,0);return}
+  if(th==='exam'||th==='errors'){CUR={th};navOn(th);
+    app().innerHTML=header(th==='exam'?'📝 Examen blanc':'❗ Mes erreurs',th==='exam'?'25 questions tirées au hasard dans les 3 thèmes.':'Toutes les questions ratées, tous thèmes confondus.','var(--ac)');
+    startQuiz('all',th==='exam'?'all':'errors',th==='exam'?25:0,'qcm');window.scrollTo(0,0);return}
+  const T=THEMES[th];sb=sb||T.subs[0][0];CUR={th,sub:sb};S.set('pos',[th,sb]);navOn(th,sb);
+  app().innerHTML=header(T.icon+' '+T.full,'',T.col,`<div class="subnav">${T.subs.map(s=>`<button class="${s[0]===sb?'on':''}" onclick="go('${th}','${s[0]}')">${s[1]}</button>`).join('')}</div>`);
+  VIEWS[sb](th);window.scrollTo(0,0);
+}
+
+/* =========================================================
+   ACCUEIL
+   ========================================================= */
+function viewHome(){
+  const w=S.get('wrong',{}),kn=S.get('known',{});const nw=Object.keys(w).length;
+  const tiles=Object.entries(THEMES).map(([k,t])=>{const L=themeLex(k);const nk=L.filter(x=>kn[x[0]]).length;const p=Math.round(100*nk/L.length);
+    return `<div class="tile" style="--th:${t.col}" onclick="go('${k}')"><b>${t.icon} ${t.full}</b><span>${t.desc}<br>${t.subs.length} exercices · ${L.length} mots</span><div class="mut" style="margin-top:6px">Flashcards connues : ${nk}/${L.length}</div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('');
+  const pos=S.get('pos',null);
+  app().innerHTML=`<div class="card"><h2>Révisions d’anglais technique 👋</h2>
+  <div class="mut">${LEX.length} mots de lexique · ${WELD.length} termes de soudage · cours complet sur les matériaux. Ta progression reste enregistrée sur cet appareil.</div>
+  <div class="row"><button onclick="go('exam')">📝 Examen blanc (25 questions)</button><button class="ghost" onclick="go('errors')">❗ Revoir mes erreurs (${nw})</button>${pos&&THEMES[pos[0]]?`<button class="ghost" onclick="go('${pos[0]}','${pos[1]}')">↩ Reprendre</button>`:''}</div>
+  <div class="row"><span class="mut">Thème de travail :</span><div class="seg"><button class="${document.documentElement.dataset.theme==='dark'?'on':''}" onclick="setTheme('dark');viewHome()">🌙 Sombre</button><button class="${document.documentElement.dataset.theme!=='dark'?'on':''}" onclick="setTheme('light');viewHome()">☀️ Clair</button></div></div></div>
+  <div class="grid">${tiles}</div>
+  <div class="card" style="margin-top:12px"><h3>🗓 Plan conseillé pour une soirée (≈ 1 h 30)</h3><ol class="plan">
+  <li><a href="#" onclick="go('mat','course');return false">Matériaux → Fiche de cours</a> (10 min), puis <a href="#" onclick="go('mat','props');return false">Propriétés : relier</a> et <a href="#" onclick="go('mat','tree');return false">le flow chart</a>.</li>
+  <li><a href="#" onclick="go('mat','vq');return false">Matériaux → Questions vidéo (exam)</a> : regarde la vidéo et réponds aux 15 questions.</li>
+  <li><a href="#" onclick="go('mat','cloze');return false">Matériaux → Phrases à trous</a> puis Quiz QCM « Cours PowerPoint ».</li>
+  <li><a href="#" onclick="go('meca','cards');return false">Mécanique → Flashcards</a>, <a href="#" onclick="go('meca','shapes');return false">Formes</a> et <a href="#" onclick="go('meca','proc');return false">Procédés</a>.</li>
+  <li><a href="#" onclick="go('weld','match');return false">Welding → Relier les 22 définitions</a>, puis <a href="#" onclick="go('weld','type');return false">Écrire le terme</a>.</li>
+  <li>Dans chaque thème, <b>🖼️ Images</b> : regarde le dessin et dis le mot en anglais.</li>
+  <li>Pour finir : <a href="#" onclick="go('exam');return false">Examen blanc</a>, puis <a href="#" onclick="go('errors');return false">Mes erreurs</a> jusqu’à 0.</li></ol></div>`;
+}
+
+/* =========================================================
+   LEXIQUE & FLASHCARDS
+   ========================================================= */
+let LX='meca';
+function viewLex(th){LX=th;const n=themeLex(th).length;
+  sub().innerHTML=`<div class="card"><h3>Lexique (${n} mots)</h3><input type="search" id="lq" placeholder="Rechercher en anglais ou en français…" oninput="lexRows()">
+  <label class="mut"><input type="checkbox" id="hideFr" onchange="lexRows()"> Cacher le français (touche pour révéler)</label>
+  <table><thead><tr><th>Anglais</th><th>Français</th><th></th></tr></thead><tbody id="lb"></tbody></table></div>`;lexRows()}
+function lexRows(){const q=norm($('#lq').value),hide=$('#hideFr').checked;
+  $('#lb').innerHTML=LEX.map((x,i)=>[x,i]).filter(([x])=>x[2]===LX&&(!q||norm(x[0]).includes(q)||norm(x[1]).includes(q)))
+   .map(([x,i])=>`<tr><td><b>${esc(x[0])}</b></td><td>${hide?`<span class="tn" onclick="this.outerHTML=LEX[${i}][1]">❓ révéler</span>`:esc(x[1])}</td><td><button class="ghost" onclick="speak(LEX[${i}][0])" title="Écouter">🔊</button></td></tr>`).join('')}
+
+let FC={th:'meca',dir:'en',only:false,list:[],i:0,flip:false};
+function viewCards(th){if(FC.th!==th||!FC.list.length){FC.th=th;fcBuild()}fcRender()}
+function fcBuild(){const kn=S.get('known',{});FC.list=shuffle(LEX.map((x,i)=>i).filter(i=>LEX[i][2]===FC.th&&(!FC.only||!kn[LEX[i][0]])));FC.i=0;FC.flip=false}
+function fcRender(){
+  let body;
+  if(!FC.list.length)body=`<p>🎉 Toutes les cartes de ce thème sont connues ! Décoche « seulement les cartes à revoir » pour recommencer.</p>`;
+  else if(FC.i>=FC.list.length)body=`<p>Paquet terminé 🎉</p><div class="row"><button onclick="fcBuild();fcRender()">Rejouer</button></div>`;
+  else{const x=LEX[FC.list[FC.i]];const front=FC.dir==='en'?x[0]:x[1],back=FC.dir==='en'?x[1]:x[0];
+    body=`<div class="mut">Carte ${FC.i+1}/${FC.list.length} · touche la carte pour la retourner</div><div class="flash" onclick="FC.flip=!FC.flip;fcRender()">${esc(FC.flip?back:front)}</div>
+    <div class="row"><button onclick="fcMark(true)">✅ Je sais</button><button class="ghost" onclick="fcMark(false)">🔁 À revoir</button><button class="ghost" onclick="speak(LEX[${FC.list[FC.i]}][0])">🔊 Écouter</button></div>`}
+  sub().innerHTML=`<div class="card"><h3>Flashcards</h3><div class="row" style="margin:0 0 4px">
+  <select style="width:auto;margin:0" onchange="FC.dir=this.value;FC.flip=false;fcRender()"><option value="en"${FC.dir==='en'?' selected':''}>Anglais → Français</option><option value="fr"${FC.dir==='fr'?' selected':''}>Français → Anglais</option></select>
+  <label class="mut"><input type="checkbox" ${FC.only?'checked':''} onchange="FC.only=this.checked;fcBuild();fcRender()"> seulement les cartes à revoir</label></div>${body}</div>`}
+function fcMark(ok){const kn=S.get('known',{});const k=LEX[FC.list[FC.i]][0];if(ok)kn[k]=1;else delete kn[k];S.set('known',kn);FC.i++;FC.flip=false;fcRender()}
+
+/* =========================================================
+   QUIZ (QCM et saisie)
+   ========================================================= */
+let QS={th:'all',key:'all',n:10,mode:'qcm'},Q={list:[],i:0,score:0,wrong:[],answered:false};
+function viewQuizMenu(th,mode){const P=POOLS[th];
+  const keys=Object.keys(P).filter(k=>mode!=='saisie'||P[k][1]().some(q=>q.typed));
+  sub().innerHTML=`<div class="card"><h3>${mode==='saisie'?'⌨️ Écrire le terme':'🧠 Quiz QCM'}</h3>
+  <p class="mut">${mode==='saisie'?'Tu tapes la réponse toi-même : c’est le meilleur entraînement pour l’écrit. Les accents et les majuscules ne comptent pas.':'4 choix par question. Les questions ratées sont gardées dans « Mes erreurs ».'}</p>
+  <label class="mut">Exercice</label><select id="qp"><option value="all">Tout le thème</option>${keys.map(k=>`<option value="${k}">${P[k][0]}</option>`).join('')}<option value="errors">❗ Mes erreurs (ce thème)</option></select>
+  <label class="mut">Nombre de questions</label><select id="qn">${[10,20,40,0].map(n=>`<option value="${n}">${n||'Toutes'}</option>`).join('')}</select>
+  <div class="row"><button onclick="startQuiz('${th}',$('#qp').value,+$('#qn').value,'${mode}')">Commencer</button></div></div>`}
+function startQuiz(th,key,n,mode){
+  let list=gather(th,key);if(mode==='saisie')list=list.filter(q=>q.typed);
+  QS={th,key,n,mode};
+  if(!list.length){sub().innerHTML=`<div class="card"><h3>Rien à revoir 🎉</h3><p>Aucune question ici pour le moment.</p></div>`;return}
+  list=shuffle(list);if(n>0)list=list.slice(0,n);
+  Q={list,i:0,score:0,wrong:[],answered:false};renderQ();
+}
+function renderQ(){
+  const q=Q.list[Q.i];if(!q)return endQ();Q.answered=false;
+  const typed=QS.mode==='saisie'&&q.typed;
+  sub().innerHTML=`<div class="card"><div class="mut">Question ${Q.i+1}/${Q.list.length} · score ${Q.score} · <span class="tag">${q.cat}</span></div><div class="q">${q.q}</div>
+  ${typed?`<input type="text" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…"><div class="row" style="margin:0"><button onclick="chkTyped()">Valider</button><button class="ghost" onclick="finQ(false)">Je ne sais pas</button></div>`
+  :`<div class="choices">${q.choices.map((c,i)=>`<button class="ch" onclick="pickQ(${i})">${esc(c)}</button>`).join('')}</div>`}
+  <div id="fb"></div></div>`;
+  if(typed){const t=$('#ti');t.focus();t.addEventListener('keydown',e=>{if(e.key==='Enter'){Q.answered?nextQ():chkTyped()}})}
+}
+function pickQ(i){if(Q.answered)return;const q=Q.list[Q.i];document.querySelectorAll('.ch').forEach((b,k)=>{b.disabled=true;if(q.choices[k]===q.answer)b.classList.add('good');else if(k===i)b.classList.add('bad')});finQ(q.choices[i]===q.answer)}
+function chkTyped(){if(Q.answered)return;const q=Q.list[Q.i];const v=norm($('#ti').value);finQ(!!v&&q.typed.map(norm).includes(v))}
+function nextQ(){Q.i++;renderQ()}
+function finQ(ok){
+  if(Q.answered)return;Q.answered=true;const q=Q.list[Q.i];const w=S.get('wrong',{});
+  if(ok){Q.score++;delete w[q.id]}else{w[q.id]=1;Q.wrong.push(q)}S.set('wrong',w);
+  $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}">${ok?'✅ Bravo !':'❌ Pas tout à fait.'} Réponse : <b>${esc(q.answer)}</b>${q.expl?'<br>'+esc(q.expl):''}</div>
+  <div class="row">${q.speak?`<button class="ghost" onclick="speak(Q.list[Q.i].speak)">🔊</button>`:''}<button onclick="nextQ()">Suivant →</button></div>`;
+}
+function endQ(){
+  const n=Q.list.length,p=Math.round(100*Q.score/n);
+  const back=QS.th==='all'?`go('home')`:`go('${QS.th}','${QS.mode==='saisie'?'type':'quiz'}')`;
+  sub().innerHTML=`<div class="card"><h3>Terminé : ${Q.score}/${n} (${p}%) ${p>=80?'🏆':p>=50?'👍':'💪'}</h3><div class="bar"><i style="width:${p}%"></i></div>
+  ${Q.wrong.length?`<h3 style="margin-top:14px">À revoir</h3><table>${Q.wrong.map(q=>`<tr><td>${q.q}</td><td><b>${esc(q.answer)}</b></td></tr>`).join('')}</table>`:'<p>Sans faute 🎉</p>'}
+  <div class="row"><button onclick="startQuiz(QS.th,QS.key,QS.n,QS.mode)">Rejouer</button>${Q.wrong.length?`<button class="ghost" onclick="startQuiz(QS.th,'errors',0,QS.mode)">Revoir mes erreurs</button>`:''}<button class="ghost" onclick="${back}">Menu</button></div></div>`;
+}
+
+/* =========================================================
+   PHRASES À TROUS
+   ========================================================= */
+function viewCloze(th){
+  sub().innerHTML=`<div class="card"><h3>✏️ Phrases à trous</h3><p class="mut">Complète chaque phrase en anglais, puis « Vérifier ». Les accents et les majuscules ne comptent pas.</p>
+  ${CLOZE[th].map(s=>`<div class="cz">${s.split(/\[(.+?)\]/).map((p,j)=>j%2?`<input class="czi" data-a="${esc(p)}" size="${Math.max(5,p.split('|')[0].length+1)}" autocomplete="off" autocapitalize="off" spellcheck="false">`:esc(p)).join('')}</div>`).join('')}
+  <div class="row"><button onclick="chkCloze()">Vérifier</button><button class="ghost" onclick="solCloze()">Solution</button><button class="ghost" onclick="viewCloze('${th}')">Effacer</button></div><div class="res" id="czr"></div></div>`}
+function chkCloze(){const ins=[...document.querySelectorAll('.czi')];let ok=0;ins.forEach(i=>{const g=i.dataset.a.split('|').map(norm).includes(norm(i.value));i.classList.toggle('good',g);i.classList.toggle('bad',!g);if(g)ok++});$('#czr').textContent=`Score : ${ok}/${ins.length}`}
+function solCloze(){document.querySelectorAll('.czi').forEach(i=>{if(!i.classList.contains('good'))i.value=i.dataset.a.split('|')[0]});chkCloze()}
+
+/* =========================================================
+   APPARIEMENT (relier)
+   ========================================================= */
+const MB={};
+function matchBlock(id,rows,opts){MB[id]=rows;
+  return `<div class="card">${rows.map((r,i)=>`<div class="mrow"><div>${r.l}</div><select id="ms_${id}_${i}"><option value="">—</option>${opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select><span id="mr_${id}_${i}"></span></div>`).join('')}
+  <div class="row"><button onclick="chkMatch('${id}')">Vérifier</button><button class="ghost" onclick="solMatch('${id}')">Solution</button><button class="ghost" onclick="rstMatch('${id}')">Effacer</button></div><div class="res" id="mt_${id}"></div></div>`}
+function chkMatch(id){let ok=0;MB[id].forEach((r,i)=>{const v=$(`#ms_${id}_${i}`).value;const g=v===r.c;if(g)ok++;$(`#mr_${id}_${i}`).textContent=v?(g?'✅':'❌'):''});$(`#mt_${id}`).textContent=`Score : ${ok}/${MB[id].length}`}
+function solMatch(id){MB[id].forEach((r,i)=>{$(`#ms_${id}_${i}`).value=r.c});chkMatch(id)}
+function rstMatch(id){MB[id].forEach((r,i)=>{$(`#ms_${id}_${i}`).value='';$(`#mr_${id}_${i}`).textContent=''});$(`#mt_${id}`).textContent=''}
+
+function viewWeldMatch(){
+  const opts=WELD.map(w=>[w[0],w[0]]).sort((a,b)=>a[0].localeCompare(b[0]));
+  sub().innerHTML=`<div class="card"><h3>🔗 Relie chaque définition à son terme</h3><p class="mut">Exercice « Welding Exercise 2 » (22 définitions). Choisis le terme dans la liste, puis « Vérifier ».</p></div>`+
+  matchBlock('weld',shuffle(WELD).map(w=>({l:esc(w[1]),c:w[0]})),opts)}
+function viewProps(){
+  sub().innerHTML=`<div class="twocol"><div class="card"><h3>🔗 Propriétés des matériaux</h3><p class="mut">Relie chaque propriété à sa définition (a–j).</p>${Object.entries(PROP_DEFS).map(([l,d])=>`<div><b>${l})</b> ${esc(d)}</div>`).join('')}</div>`+
+  matchBlock('props',PROPS.map(([n,l,fr],i)=>({l:`<b>${i+1}-</b> ${n} <span class="mut">(${fr})</span>`,c:l})),Object.keys(PROP_DEFS).map(l=>[l,l+')']))+`</div>`}
+function viewVideo(){
+  const opts=VIDEO.map(v=>[v[0],v[0]]).sort((a,b)=>a[0].localeCompare(b[0]));
+  sub().innerHTML=`<div class="card"><h3>🎬 « How things are made » — vocabulaire</h3><div class="row" style="margin:0 0 6px"><a href="https://www.youtube.com/watch?v=Um_g8sQ_p3Y" target="_blank" rel="noopener"><button class="ghost">▶ Regarder la vidéo (YouTube)</button></a></div><p class="mut">Relie chaque définition à son terme. ★ = définition rédigée par l’appli (ta feuille n’en donne que 4).</p></div>`+
+  matchBlock('video',shuffle(VIDEO).map(v=>({l:esc(v[1])+(v[2]?' <span class="mut">★</span>':''),c:v[0]})),opts)}
+
+/* =========================================================
+   MATÉRIAUX : cours, arbre
+   ========================================================= */
+function viewCourse(){
+  sub().innerHTML=`<div class="card"><h3>📚 Fiche de cours — Material properties</h3><p class="mut">Résumé des 39 diapositives du PowerPoint « EZ – Material properties ». Lis un bloc, puis teste-toi.</p>
+  <div class="row"><button onclick="startQuiz('mat','course',20,'qcm')">🧠 Quiz sur ce cours (20 questions)</button><button class="ghost" onclick="go('mat','cloze')">✏️ Phrases à trous</button></div></div>`+
+  `<div class="course">`+COURSE.map(([t,b],i)=>`<div class="card sec"><h3>${esc(t)}</h3><ul>${b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${COURSE_FIG[i]?`<div class="figs">${COURSE_FIG[i].map(f=>fig(f[0],f[1])).join('')}</div>`:''}</div>`).join('')+`</div>`}
+function tnode(n){if(typeof n==='string')return `<li>${esc(n)}</li>`;const [l,h,ch]=n;return `<li><span class="tn ${h?'q':''}" onclick="this.classList.toggle('rev')">${esc(l)}</span><ul>${ch.map(tnode).join('')}</ul></li>`}
+
+/* =========================================================
+   MÉCANIQUE : formes, procédés
+   ========================================================= */
+const SH=SHAPES.map(s=>({words:shuffle(s.a.split(' ')),used:[],res:''}));
+function viewShapes(){
+  sub().innerHTML=`<div class="card"><h3>📐 Machined features — formes d’usinage (n° 1 à 16)</h3><p class="mut">Touche les mots dans l’ordre pour reconstituer la définition. Touche un mot de ta phrase pour le retirer.<br>⚠️ = les mots de ta feuille ne forment pas une phrase propre (mot en trop ou manquant) : j’ai légèrement corrigé la phrase. Compare avec ton cours si besoin.</p>
+  <div class="row"><button class="ghost" onclick="startQuiz('meca','shapes',0,'saisie')">⌨️ Écrire le nom de chaque forme</button></div></div>`+SHAPES.map((s,i)=>shapeCard(i)).join('')}
+function shapeCard(i){const s=SHAPES[i],st=SH[i];
+  return `<div class="card" id="sh${i}"><div class="shrow">${SVG[s.k]()}<div><h3>${s.n}- ${s.t} <span class="mut">→ ${s.fr}</span>${s.w?' <span title="phrase légèrement corrigée">⚠️</span>':''}</h3>
+  <div class="ans">${st.used.map((w,k)=>`<button class="chip on" onclick="unuse(${i},${k})">${esc(st.words[w])}</button>`).join('')||'<span class="mut">Ta phrase apparaîtra ici…</span>'}</div>
+  <div>${st.words.map((w,k)=>st.used.includes(k)?'':`<button class="chip" onclick="use(${i},${k})">${esc(w)}</button>`).join('')}</div>
+  <div class="row"><button onclick="chkShape(${i})">Vérifier</button><button class="ghost" onclick="solShape(${i})">Solution</button><button class="ghost" onclick="rstShape(${i})">Effacer</button></div><div class="res">${st.res}</div></div></div></div>`}
+function redo(i){$('#sh'+i).outerHTML=shapeCard(i)}
+function use(i,k){SH[i].used.push(k);SH[i].res='';redo(i)}
+function unuse(i,pos){SH[i].used.splice(pos,1);SH[i].res='';redo(i)}
+function chkShape(i){const st=SH[i];const s=st.used.map(k=>st.words[k]).join(' ');st.res=s.toLowerCase()===SHAPES[i].a.toLowerCase()?'✅ Correct !':(st.used.length<st.words.length?'⏳ Il manque des mots.':'❌ Pas tout à fait, réessaie.');redo(i)}
+function solShape(i){SH[i].res='Solution : '+esc(SHAPES[i].a)+'.';redo(i)}
+function rstShape(i){SH[i].used=[];SH[i].res='';redo(i)}
+function viewProc(){
+  sub().innerHTML=`<div class="card"><h3>🏭 Procédés : avantages / inconvénients</h3><p class="mut">Les cases sont cachées : récite-les de tête, puis touche pour vérifier. ★ = complété par l’appli (vide ou illisible sur ta feuille).</p>
+  <div class="row" style="margin:0 0 8px"><button class="ghost" onclick="$('#pt').classList.toggle('mask')">👁 Tout cacher / montrer</button><button onclick="startQuiz('meca','proc',0,'qcm')">🧠 Quiz « quelle technique ? »</button></div>
+  <table id="pt" class="mask"><thead><tr><th>Technique</th><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody>${PROC.map(p=>`<tr><td><b>${p.n}</b><br><span class="mut">${p.fr}</span></td>${['adv','dis'].map(k=>`<td>${p[k].map(x=>`<div><span class="tn q" onclick="this.classList.toggle('rev')">${esc(x)}</span></div>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+
+/* =========================================================
+   ILLUSTRATIONS (dessins vectoriels générés)
+   ========================================================= */
+let UID=0;
+const iso=(x,y,z)=>[(x-y)*0.866,(x+y)*0.5-z];
+const polyStr=pts=>pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+function shadeN(n,hl){const L=[0.35,0.55,1],ln=Math.hypot(...L),d=Math.max(0,(n[0]*L[0]+n[1]*L[1]+n[2]*L[2])/ln/Math.hypot(...n)),b=0.45+0.55*d;
+  if(hl)return `rgb(${Math.round(255*b)},${Math.round(150*b)},${Math.round(50*b)})`;const g=Math.round(222*b);return `rgb(${g},${g},${Math.min(255,g+10)})`}
+const faceSvg=f=>`<polygon points="${polyStr(f.p.map(q=>iso(...q)))}" fill="${shadeN(f.n,f.hl)}" stroke="#2b3138" stroke-width="0.9" stroke-linejoin="round"/>`;
+function extY(prof,D,hl){const F=[],n=prof.length;for(let i=0;i<n;i++){const a=prof[i],b=prof[(i+1)%n],nx=b[1]-a[1],nz=-(b[0]-a[0]);if(nx+nz<=0)continue;
+  F.push({p:[[a[0],0,a[1]],[b[0],0,b[1]],[b[0],D,b[1]],[a[0],D,a[1]]],n:[nx,0,nz],hl:hl&&hl.has(i),d:(a[0]+b[0])/2+D/2+(a[1]+b[1])/2})}
+  F.sort((u,v)=>u.d-v.d);F.push({p:prof.map(q=>[q[0],D,q[1]]),n:[0,1,0]});return F}
+function extZ(prof,z0,z1){const F=[],n=prof.length;for(let i=0;i<n;i++){const a=prof[i],b=prof[(i+1)%n],nx=b[1]-a[1],ny=-(b[0]-a[0]);if(nx+ny<=0)continue;
+  F.push({p:[[a[0],a[1],z0],[b[0],b[1],z0],[b[0],b[1],z1],[a[0],a[1],z1]],n:[nx,ny,0],d:(a[0]+b[0])/2+(a[1]+b[1])/2+(z0+z1)/2})}
+  F.sort((u,v)=>u.d-v.d);F.push({p:prof.map(q=>[q[0],q[1],z1]),n:[0,0,1]});return F}
+function isoSvg(F,extra){const pts=F.flatMap(f=>f.p.map(q=>iso(...q))),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const x0=Math.min(...xs)-10,y0=Math.min(...ys)-10,w=Math.max(...xs)-x0+10,h=Math.max(...ys)-y0+10;
+  return `<svg class="ill" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">${F.map(faceSvg).join('')}${extra||''}</svg>`}
+const ellipse=(cx,cy,z,r,N=40)=>Array.from({length:N},(_,k)=>{const t=2*Math.PI*k/N;return iso(cx+r*Math.cos(t),cy+r*Math.sin(t),z)});
+
+const SVG={
+ dovetail:()=>isoSvg(extY([[0,0],[110,0],[110,36],[72,36],[82,16],[28,16],[38,36],[0,36]],150)),
+ tslot:()=>isoSvg(extY([[0,0],[110,0],[110,50],[66,50],[66,38],[86,38],[86,16],[24,16],[24,38],[44,38],[44,50],[0,50]],110)),
+ rib:()=>isoSvg(extY([[0,0],[100,0],[100,70],[56,70],[56,86],[44,86],[44,70],[0,70]],100)),
+ ibeam:()=>isoSvg(extY([[0,0],[60,0],[60,10],[35,10],[35,60],[60,60],[60,70],[0,70],[0,60],[25,60],[25,10],[0,10]],150)),
+ fillet:()=>{const P=[[0,0],[110,0],[110,12]];for(let k=0;k<=8;k++){const t=-Math.PI/2-k*Math.PI/16;P.push([30+18*Math.cos(t),30+18*Math.sin(t)])}P.push([12,95],[0,95]);
+   return isoSvg(extY(P,90,new Set([3,4,5,6,7,8,9,10])))},
+ hole:()=>{const F=extZ([[0,0],[90,0],[90,90],[0,90]],0,45),top=ellipse(45,45,45,20),bot=ellipse(45,45,33,20),id='c'+(++UID);
+   return isoSvg(F,`<clipPath id="${id}"><polygon points="${polyStr(top)}"/></clipPath><polygon points="${polyStr(top)}" fill="#3d434b" stroke="#2b3138"/><polygon clip-path="url(#${id})" points="${polyStr(bot)}" fill="#a3a9b1"/>`)},
+ lug:()=>{const body=extZ([[0,0],[70,0],[70,70],[0,70]],0,34),tab=[[70,18],[96,18]];for(let k=1;k<12;k++){const t=-Math.PI/2+k*Math.PI/12;tab.push([96+17*Math.cos(t),35+17*Math.sin(t)])}tab.push([96,52],[70,52]);
+   return isoSvg(body.concat(extZ(tab,0,10)),`<polygon points="${polyStr(ellipse(96,35,10,7))}" fill="#f4f6f8" stroke="#2b3138"/>`)}
+};
+
+const cyl=(cx,cy,r,N=36)=>Array.from({length:N},(_,k)=>{const t=2*Math.PI*k/N;return [cx+r*Math.cos(t),cy+r*Math.sin(t)]});
+function holeOn(cx,cy,zTop,r,zBot,fillBot){const id='c'+(++UID),top=ellipse(cx,cy,zTop,r),bot=ellipse(cx,cy,zBot,r);
+  return `<clipPath id="${id}"><polygon points="${polyStr(top)}"/></clipPath><polygon points="${polyStr(top)}" fill="#3d434b" stroke="#2b3138"/><polygon clip-path="url(#${id})" points="${polyStr(bot)}" fill="${fillBot}"/>`}
+Object.assign(SVG,{
+ boss:()=>{const pl=extZ([[0,0],[120,0],[120,90],[0,90]],0,16),ring=extZ(cyl(60,45,26),16,24);return isoSvg(pl.concat(ring),`<polygon points="${polyStr(ellipse(60,45,24,26))}" fill="none" stroke="#2b3138"/>`+holeOn(60,45,24,14,8,'#a3a9b1'))},
+ keyway:()=>{const D=70,F=extY([[0,0],[110,0],[110,110],[0,110]],D),R=36,cx=55,cz=52,hw=9,zt=97,bore=[];
+   for(let k=0;k<=48;k++){const t=-Math.PI/2+2*Math.PI*k/48,x=cx+R*Math.cos(t),z=cz+R*Math.sin(t);if(z>cz&&Math.abs(x-cx)<hw)continue;bore.push([x,z])}
+   const zj=cz+Math.sqrt(R*R-hw*hw),i=bore.findIndex(p=>p[1]>cz&&p[0]<cx);bore.splice(i,0,[cx+hw,zj],[cx+hw,zt],[cx-hw,zt],[cx-hw,zj]);
+   const id='c'+(++UID),fr=bore.map(p=>iso(p[0],D,p[1])),bk=bore.map(p=>iso(p[0],D-45,p[1]));
+   return isoSvg(F,`<clipPath id="${id}"><polygon points="${polyStr(fr)}"/></clipPath><polygon points="${polyStr(fr)}" fill="#3d434b" stroke="#2b3138" stroke-width="1.2"/><polygon clip-path="url(#${id})" points="${polyStr(bk)}" fill="#8f959d" stroke="#2b3138"/><polygon points="${polyStr([[cx+hw,zj],[cx+hw,zt],[cx-hw,zt],[cx-hw,zj]].map(p=>iso(p[0],D,p[1])))}" fill="none" stroke="#e8590c" stroke-width="2"/>`)},
+ chamfer:()=>isoSvg(extY([[0,0],[110,0],[110,40],[75,75],[0,75]],100,new Set([3]))),
+ through:()=>isoSvg(extZ([[0,0],[90,0],[90,90],[0,90]],0,20),holeOn(45,45,20,22,0,'#f4f6f8')),
+ cbore:()=>{const F=extZ([[0,0],[110,0],[110,110],[0,110]],0,40),id='c'+(++UID),top=ellipse(55,55,40,28),fl=ellipse(55,55,28,28);
+   return isoSvg(F,`<clipPath id="${id}"><polygon points="${polyStr(top)}"/></clipPath><polygon points="${polyStr(top)}" fill="#4a5058" stroke="#2b3138"/><polygon clip-path="url(#${id})" points="${polyStr(fl)}" fill="#c3c8ce" stroke="#2b3138"/>`+holeOn(55,55,28,13,14,'#8f959d'))},
+ vgroove:()=>isoSvg(extY([[0,0],[110,0],[110,50],[78,50],[55,18],[32,50],[0,50]],110)),
+ round:()=>{const P=[[0,0],[110,0],[110,25]];for(let k=1;k<=8;k++){const t=k*Math.PI/16;P.push([85+25*Math.cos(t),25+25*Math.sin(t)])}P.push([0,50]);return isoSvg(extY(P,120,new Set([2,3,4,5,6,7,8,9])))},
+ csink:()=>{const F=extZ([[0,0],[110,0],[110,110],[0,110]],0,40),id='c'+(++UID),top=ellipse(55,55,40,30),cone=ellipse(55,55,26,12);
+   return isoSvg(F,`<defs><radialGradient id="${id}g" cx="50%" cy="65%" r="60%"><stop offset="0" stop-color="#7d838b"/><stop offset="1" stop-color="#c9ced4"/></radialGradient></defs><polygon points="${polyStr(top)}" fill="url(#${id}g)" stroke="#2b3138"/><polygon points="${polyStr(cone)}" fill="#3d434b" stroke="#2b3138"/>`)},
+ spline:()=>{const P=[];const n=8;for(let k=0;k<n;k++){const a0=2*Math.PI*k/n;[[-0.17,22],[-0.17,32],[0.17,32],[0.17,22]].forEach(([d,r])=>{const t=a0+(r===32?d*0.75:d);P.push([r*Math.cos(t),r*Math.sin(t)])});
+   for(let j=1;j<4;j++){const t=a0+0.17+j*(2*Math.PI/n-0.34)/4;P.push([22*Math.cos(t),22*Math.sin(t)])}}return isoSvg(extZ(P,0,75))},
+ spotface:()=>{const F=extZ([[0,0],[110,0],[110,110],[0,110]],0,40),id='c'+(++UID),top=ellipse(55,55,40,26),fl=ellipse(55,55,37,26);
+   return isoSvg(F,`<clipPath id="${id}"><polygon points="${polyStr(top)}"/></clipPath><polygon points="${polyStr(top)}" fill="#6b7179" stroke="#2b3138"/><polygon clip-path="url(#${id})" points="${polyStr(fl)}" fill="#d2d6db" stroke="#2b3138"/>`+holeOn(55,55,37,10,25,'#8f959d'))}
+});
+/* --- atomes --- */
+const ACOL={r:['#ff8a75','#c0301c'],b:['#7fb0ff','#1f4fbf'],g:['#c8f07a','#5f9e1a'],c:['#8fe9f7','#138aa0'],y:['#ffe680','#c99a00'],k:['#ff9fb3','#c2183f']};
+const atomDefs=u=>'<defs>'+Object.entries(ACOL).map(([k,[a,b]])=>`<radialGradient id="${u}${k}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`).join('')+'</defs>';
+const LT=28*Math.PI/180,LP=20*Math.PI/180;
+function lproj(x,y,z){const xr=x*Math.cos(LT)-y*Math.sin(LT),yr=x*Math.sin(LT)+y*Math.cos(LT);return [xr,-z*Math.cos(LP)-yr*Math.sin(LP),yr*Math.cos(LP)-z*Math.sin(LP)]}
+const lp=(x,y,z)=>lproj(x,y,z).slice(0,2);
+function latSvg(atoms,edges,r){const u='a'+(++UID),P=atoms.map(a=>{const q=lproj(a[0],a[1],a[2]);return {p:[q[0],q[1]],d:-q[2],c:a[3]}}).sort((x,y)=>x.d-y.d);
+  const pts=P.map(q=>q.p).concat(edges.flat()),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs)-r-8,y0=Math.min(...ys)-r-8,w=Math.max(...xs)-x0+r+8,h=Math.max(...ys)-y0+r+8;
+  return `<svg class="ill" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">${atomDefs(u)}${edges.map(([p,q])=>`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="#4a5058" stroke-width="2.2"/>`).join('')}${P.map(q=>`<circle cx="${q.p[0].toFixed(1)}" cy="${q.p[1].toFixed(1)}" r="${r}" fill="url(#${u}${q.c})" stroke="rgba(0,0,0,.35)"/>`).join('')}</svg>`}
+function cubeLat(kind){const a=100,h=a/2,A=[],C=[[0,0,0],[a,0,0],[a,a,0],[0,a,0],[0,0,a],[a,0,a],[a,a,a],[0,a,a]];C.forEach(p=>A.push(p.concat('r')));
+  if(kind==='bcc')A.push([h,h,h,'b']);if(kind==='fcc')[[h,h,0],[h,h,a],[h,0,h],[h,a,h],[0,h,h],[a,h,h]].forEach(p=>A.push(p.concat('b')));
+  const ed=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];return latSvg(A,ed.map(([i,j])=>[lp(...C[i]),lp(...C[j])]),15)}
+function hcpLat(){const R=60,H=110,A=[],hx=k=>[R*Math.cos(Math.PI/3*k),R*Math.sin(Math.PI/3*k)];
+  [0,H].forEach(z=>{for(let k=0;k<6;k++)A.push(hx(k).concat(z,'r'));A.push([0,0,z,'r'])});
+  for(let k=0;k<3;k++){const t=Math.PI/6+2*Math.PI/3*k;A.push([R/Math.sqrt(3)*Math.cos(t),R/Math.sqrt(3)*Math.sin(t),H/2,'b'])}
+  const E=[];for(let k=0;k<6;k++){const p=hx(k),q=hx((k+1)%6);E.push([lp(p[0],p[1],0),lp(q[0],q[1],0)],[lp(p[0],p[1],H),lp(q[0],q[1],H)],[lp(p[0],p[1],0),lp(p[0],p[1],H)])}
+  return latSvg(A,E,13)}
+function defect(kind){const u='d'+(++UID);let A=[];const sp=30;for(let j=0;j<5;j++)for(let i=0;i<7;i++)A.push({x:20+i*sp,y:20+j*sp,r:12,c:'c'});
+  let ex='';const mk=(x,y,rr)=>`<circle cx="${x}" cy="${y}" r="${rr}" fill="none" stroke="#e8590c" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+  if(kind==='vacancy'){A=A.filter(a=>!(a.x===110&&a.y===80));ex=mk(110,80,15)}
+  if(kind==='selfint'){A.push({x:95,y:65,r:11,c:'c'});ex=mk(95,65,15)}
+  if(kind==='intimp'){A.push({x:95,y:65,r:6,c:'k'});ex=mk(95,65,10)}
+  if(kind==='subst'){const t=A.find(a=>a.x===110&&a.y===80);t.c='g';t.r=15;ex=mk(110,80,19)}
+  if(kind==='edge'){A=[];for(let j=0;j<5;j++){const top=j<3,m=top?8:7,s2=180/(m-1);for(let i=0;i<m;i++)A.push({x:20+i*s2,y:20+j*sp,r:top?11:12,c:top&&i===4?'y':'c'})}
+    const x=20+4*180/7;ex=`<text x="${x-7}" y="100" font-size="20" fill="#e8590c" font-weight="bold">⊥</text>`}
+  return `<svg class="ill" viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg">${atomDefs(u)}<rect width="220" height="160" rx="10" fill="#10283a"/>${A.map(a=>`<circle cx="${a.x.toFixed(1)}" cy="${a.y}" r="${a.r}" fill="url(#${u}${a.c})"/>`).join('')}${ex}</svg>`}
+function weave(kind){let r='';const n=8,s=18;
+  if(kind==='honey'){for(let j=-1;j<11;j++)for(let i=-1;i<9;i++){const cx=i*18+(j%2?9:0),cy=j*15.6,pts=[];for(let k=0;k<6;k++){const t=Math.PI/6+Math.PI/3*k;pts.push([cx+10*Math.cos(t),cy+10*Math.sin(t)])}r+=`<polygon points="${polyStr(pts)}" fill="#2d2f33" stroke="#8b9097" stroke-width="1.4"/>`}}
+  else for(let j=0;j<n;j++)for(let i=0;i<n;i++){const d=kind==='plain'?(i+j)%2:kind==='twill'?((i+j)%4)<2:(2*i+j)%5!==0;
+    r+=`<rect x="${i*s}" y="${j*s}" width="${s}" height="${s}" fill="${d?'#26282c':'#62666d'}" stroke="#18191b" stroke-width=".8"/>`+(d?`<line x1="${i*s+3}" y1="${j*s+9}" x2="${i*s+15}" y2="${j*s+9}" stroke="#3c3f45" stroke-width="2"/>`:`<line x1="${i*s+9}" y1="${j*s+3}" x2="${i*s+9}" y2="${j*s+15}" stroke="#787d84" stroke-width="2"/>`)}
+  return `<svg class="ill" viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg"><rect width="144" height="144" fill="#2d2f33"/>${r}</svg>`}
+const GR={};
+function grains(n){if(GR[n])return GR[n];const W=220,H=150,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),img=g.createImageData(W,H);
+  let sd=n*7919+13;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};const S=Array.from({length:n},()=>[rnd()*W,rnd()*H,175+rnd()*50]);
+  const idx=new Int16Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let b=0,bd=1e9;for(let k=0;k<n;k++){const dx=x-S[k][0],dy=y-S[k][1],d=dx*dx+dy*dy;if(d<bd){bd=d;b=k}}idx[y*W+x]=b}
+  for(let p=0;p<W*H;p++){const x=p%W,k=idx[p],e=(x<W-1&&idx[p+1]!==k)||(p+W<W*H&&idx[p+W]!==k),v=e?45:S[k][2];img.data[p*4]=v;img.data[p*4+1]=v;img.data[p*4+2]=Math.min(255,v+12);img.data[p*4+3]=255}
+  g.putImageData(img,0,0);return GR[n]=`<img class="ill" src="${c.toDataURL()}" alt="">`}
+
+/* --- soudage (coupes) --- */
+const PL='fill="#b9c0c8" stroke="#3b424a" stroke-width="1.2"',WM='fill="#d9954a" stroke="#7a4a14" stroke-width="1.2"';
+function wsvg(body,arrow){const u='m'+(++UID);let a='';
+  if(arrow){const [tx,ty,lx,ly]=arrow;a=`<line x1="${lx}" y1="${ly}" x2="${tx}" y2="${ty}" stroke="#e8590c" stroke-width="2.5" marker-end="url(#${u})"/><circle cx="${lx}" cy="${ly}" r="11" fill="#e8590c"/><text x="${lx}" y="${ly+5}" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">?</text>`}
+  return `<svg class="ill" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg"><defs><marker id="${u}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e8590c"/></marker></defs>${body}${a}</svg>`}
+const BUTT=haz=>`<polygon points="10,60 104,60 117,100 10,100" ${PL}/><polygon points="136,60 230,60 230,100 123,100" ${PL}/>${haz?'<polygon points="88,60 152,60 138,100 102,100" fill="#ffd43b" opacity=".8"/>':''}<path d="M104,60 Q120,47 136,60 L123,100 Q120,107 117,100 Z" ${WM}/>`;
+const TORCH=`<polygon points="10,96 230,96 230,122 10,122" ${PL}/><path d="M25,96 Q25,88 35,88 L104,88 Q110,88 110,96 Z" ${WM}/><polygon points="104,82 124,70 146,95 92,95" fill="#74c0fc" opacity=".45"/><ellipse cx="118" cy="95" rx="13" ry="5" fill="#ffb000" stroke="#c76b00"/><polygon points="52,14 74,4 124,70 108,80" fill="#5c636b" stroke="#2b3138"/><polyline points="116,76 120,82 116,86 120,91" fill="none" stroke="#4dabf7" stroke-width="2"/><line x1="210" y1="24" x2="128" y2="90" stroke="#8a8f96" stroke-width="5" stroke-linecap="round"/>`;
+const WSVG={
+ butt:()=>wsvg(BUTT(false)),
+ haz:()=>wsvg(BUTT(true),[97,80,40,30]),
+ root:()=>wsvg(BUTT(false),[120,104,60,128]),
+ base:()=>wsvg(BUTT(false),[50,82,40,30]),
+ fillet:()=>wsvg(`<polygon points="10,100 230,100 230,118 10,118" ${PL}/><polygon points="111,16 129,16 129,100 111,100" ${PL}/><polygon points="111,100 111,74 85,100" ${WM}/><polygon points="129,100 129,74 155,100" ${WM}/>`),
+ plug:()=>wsvg(`<polygon points="10,92 230,92 230,112 10,112" ${PL}/><polygon points="45,72 110,72 110,92 45,92" ${PL}/><polygon points="130,72 200,72 200,92 130,92" ${PL}/><path d="M108,72 Q120,62 132,72 L130,92 L110,92 Z" ${WM}/>`),
+ tack:()=>wsvg(`<rect x="14" y="16" width="103" height="108" ${PL}/><rect x="123" y="16" width="103" height="108" ${PL}/><line x1="120" y1="16" x2="120" y2="124" stroke="#3b424a" stroke-dasharray="3 3"/>${[32,70,108].map(y=>`<ellipse cx="120" cy="${y}" rx="8" ry="5.5" ${WM}/>`).join('')}`,[128,70,190,40]),
+ pass:()=>wsvg(`<polygon points="10,50 95,50 115,100 10,100" ${PL}/><polygon points="145,50 230,50 230,100 125,100" ${PL}/>${[[120,93,8,6],[113,81,9,7],[127,81,9,7,1],[106,68,9,7],[120,68,9,7],[134,68,9,7],[100,55,10,7],[120,55,10,7],[140,55,10,7]].map(b=>`<ellipse cx="${b[0]}" cy="${b[1]}" rx="${b[2]}" ry="${b[3]}" ${b[4]?'fill="#ffd43b" stroke="#7a4a14" stroke-width="1.2"':WM}/>`).join('')}`,[131,84,200,120]),
+ pool:()=>wsvg(TORCH,[120,97,180,128]),
+ gas:()=>wsvg(TORCH,[100,90,30,40]),
+ filler:()=>wsvg(TORCH,[175,52,210,90]),
+ torch:()=>wsvg(TORCH)
+};
+
+/* --- liste des images --- */
+const G_SHAPES=['Boss','Keyway','Chamfer','Through hole','Counterbore','V-groove','Round','Countersink','Spline','Spotface','Dovetail','Lug / ear','Fillet','T-slot','Blind hole','Rectangular rib','I-beam'];
+const G_WELD=WELD.map(w=>w[0]);
+const G_LAT=['BCC','FCC','HCP','Amorphous structure'];
+const G_DEF=['Vacancy defect','Self-interstitial defect','Interstitial impurity','Substitutional impurity','Edge dislocation','Screw dislocation'];
+const G_WEAVE=['Plain weave','Twill weave','Satin weave','Honeycomb weave'];
+// [id, thème, dessin, réponse, traduction, question, groupe de distracteurs, réponses acceptées]
+const IMGS=[
+...SHAPES.slice(0,10).map(x=>[x.k,'meca',SVG[x.k],x.t,x.fr,{boss:'Comment s’appelle la partie surélevée autour du trou ?',keyway:'Comment s’appelle la petite rainure dans l’alésage ?',chamfer:'Comment s’appelle l’arête coupée en biais (en orange) ?',through:'Comment s’appelle ce trou (il traverse la pièce) ?',cbore:'Comment s’appelle cet épaulement cylindrique autour du trou ?',vgroove:'Comment s’appelle cette forme ?',round:'Comment s’appelle l’arête extérieure arrondie (en orange) ?',csink:'Comment s’appelle cette entrée de trou conique ?',spline:'Comment s’appelle cet arbre à dents ?',spotface:'Comment s’appelle ce lamage très peu profond ?'}[x.k],G_SHAPES,x.alt]),
+ ['dovetail','meca',SVG.dovetail,'Dovetail',"queue d'aronde",'Comment s’appelle cette forme ?',G_SHAPES],
+ ['lug','meca',SVG.lug,'Lug / ear','anneau de levage, oreille','Comment s’appelle la partie qui dépasse avec un trou ?',G_SHAPES,['lug','ear','lug / ear']],
+ ['fillet','meca',SVG.fillet,'Fillet','congé','Comment s’appelle la partie arrondie en orange ?',G_SHAPES],
+ ['tslot','meca',SVG.tslot,'T-slot','rainure en T','Comment s’appelle cette rainure ?',G_SHAPES,['t-slot','t slot']],
+ ['hole','meca',SVG.hole,'Blind hole','trou borgne','Comment s’appelle ce trou (il ne traverse pas la pièce) ?',G_SHAPES],
+ ['rib','meca',SVG.rib,'Rectangular rib','nervure rectangulaire','Comment s’appelle la petite partie sur le dessus ?',G_SHAPES,['rib','rectangular rib']],
+ ['ibeam','meca',SVG.ibeam,'I-beam','poutre en I','Comment s’appelle ce profilé ?',G_SHAPES,['i-beam','i beam']],
+ ['wbutt','weld',WSVG.butt,'butt weld','soudure bout à bout','Quel type de soudure (vue en coupe) ?',G_WELD],
+ ['wfillet','weld',WSVG.fillet,'fillet weld','soudure d’angle','Quel type de soudure (vue en coupe) ?',G_WELD],
+ ['wplug','weld',WSVG.plug,'plug weld','soudure en bouchon','Quel type de soudure (vue en coupe) ?',G_WELD],
+ ['wtack','weld',WSVG.tack,'tack weld','point de soudure (pointage)','Comment s’appellent ces petites soudures (vue de dessus) ?',G_WELD],
+ ['wpass','weld',WSVG.pass,'pass','passe','Chaque cordon déposé en une seule fois s’appelle… ?',G_WELD],
+ ['whaz','weld',WSVG.haz,'heat affected zone','zone affectée thermiquement','Que désigne la zone jaune ?',G_WELD,['heat affected zone','haz']],
+ ['wroot','weld',WSVG.root,'weld root','racine de soudure','Que désigne la flèche ?',G_WELD],
+ ['wbase','weld',WSVG.base,'base metal','métal de base','Que désigne la flèche ?',G_WELD],
+ ['wpool','weld',WSVG.pool,'weld pool','bain de fusion','Que désigne la flèche ?',G_WELD],
+ ['wgas','weld',WSVG.gas,'shielding gas','gaz de protection','Que désigne la flèche (zone bleue) ?',G_WELD],
+ ['wfiller','weld',WSVG.filler,'filler metal','métal d’apport','Que désigne la flèche ?',G_WELD],
+ ['bcc','mat',()=>cubeLat('bcc'),'BCC','cubique centré','Quelle structure cristalline ?',G_LAT,['bcc','body-centered cubic','body centered cubic']],
+ ['fcc','mat',()=>cubeLat('fcc'),'FCC','cubique à faces centrées','Quelle structure cristalline ?',G_LAT,['fcc','face-centered cubic','face centered cubic']],
+ ['hcp','mat',hcpLat,'HCP','hexagonal compact','Quelle structure cristalline ?',G_LAT,['hcp','hexagonal close-packed','hexagonal close packed']],
+ ['vac','mat',()=>defect('vacancy'),'Vacancy defect','lacune','Quel défaut est entouré ?',G_DEF,['vacancy','vacancy defect']],
+ ['self','mat',()=>defect('selfint'),'Self-interstitial defect','auto-interstitiel','Quel défaut est entouré (même atome, coincé entre les autres) ?',G_DEF,['self-interstitial','self interstitial','self-interstitial defect']],
+ ['iimp','mat',()=>defect('intimp'),'Interstitial impurity','impureté interstitielle','Quel défaut est entouré ?',G_DEF],
+ ['simp','mat',()=>defect('subst'),'Substitutional impurity','impureté de substitution','Quel défaut est entouré ?',G_DEF],
+ ['edge','mat',()=>defect('edge'),'Edge dislocation','dislocation coin','Quel défaut (rangée jaune en plus) ?',G_DEF],
+ ['plain','mat',()=>weave('plain'),'Plain weave','tissage toile','Quel tissage de fibre de carbone ?',G_WEAVE,['plain','plain weave']],
+ ['twill','mat',()=>weave('twill'),'Twill weave','tissage sergé','Quel tissage de fibre de carbone ?',G_WEAVE,['twill','twill weave']],
+ ['satin','mat',()=>weave('satin'),'Satin weave','tissage satin','Quel tissage de fibre de carbone ?',G_WEAVE,['satin','satin weave']],
+ ['honey','mat',()=>weave('honey'),'Honeycomb weave','nid d’abeille','Quel tissage de fibre de carbone ?',G_WEAVE,['honeycomb','honeycomb weave']],
+ ['grfast','mat',()=>grains(70),'Rapid cooling','refroidissement rapide','Grains fins : comment ce métal a-t-il refroidi ?',['Rapid cooling','Slow cooling']],
+ ['grslow','mat',()=>grains(14),'Slow cooling','refroidissement lent','Gros grains : comment ce métal a-t-il refroidi ?',['Rapid cooling','Slow cooling']]
+];
+const IMG=Object.fromEntries(IMGS.map(x=>[x[0],x]));
+const imgQ=th=>IMGS.filter(x=>x[1]===th).map(([id,t,fn,a,fr,q,g,alt])=>mcq('i:'+id,'Image',`<div class="qimg">${fn()}</div>${esc(q)}`,a,distract(g,3,[a]),{typed:alt||[a],expl:a+' = '+fr,speak:a}));
+const fig=(id,cap)=>`<figure>${IMG[id][2]()}<figcaption>${cap===false?'':esc(cap||IMG[id][3])}</figcaption></figure>`;
+function viewImg(th){const L=IMGS.filter(x=>x[1]===th);
+  sub().innerHTML=`<div class="card"><h3>🖼️ Images : de quoi s’agit-il ?</h3><p class="mut">Comme sur tes feuilles : regarde chaque dessin, dis le mot en anglais, puis touche « ❓ » pour vérifier.</p>
+  <div class="row"><button onclick="startQuiz('${th}','img',0,'qcm')">🧠 Quiz images (QCM)</button><button class="ghost" onclick="startQuiz('${th}','img',0,'saisie')">⌨️ Écrire le mot</button></div></div>
+  <div class="gal">${L.map(x=>`<div class="card">${x[2]()}<div class="mut" style="margin:6px 0 4px">${esc(x[5])}</div><span class="tn" onclick="this.innerHTML='<b>${esc(x[3]).replace(/'/g,'&#39;')}</b> — ${esc(x[4]).replace(/'/g,'&#39;')}'">❓ révéler</span></div>`).join('')}</div>`}
+
+/* =========================================================
+   QUESTIONS VIDÉO « Engineering materials » (examen)
+   ========================================================= */
+const VQ_URL='https://www.youtube.com/watch?v=OG4G8gaOTMw';
+// src: 'v' = dit dans la vidéo, 'c' = dans ton cours PowerPoint, 'g' = connaissances générales (le chapitre existe dans la vidéo)
+const VQ=[
+ {q:"What are the four main categories of engineering materials?",a:"The four main categories of engineering materials are metals, polymers, ceramics and composites.",fr:"Métaux, polymères, céramiques, composites.",kw:['metal','polymer','ceramic','composite'],src:'v'},
+ {q:"What is the main constituent of ferrous metals?",a:"The main constituent of ferrous metals is iron (e.g. steels and cast irons).",fr:"Le fer.",kw:['iron'],src:'v'},
+ {q:"Why are ferrous metals generally cheaper than non-ferrous metals?",a:"Because iron is one of the most plentiful (abundant) elements in the Earth's crust, so steels and cast irons offer a lot of strength for their cost.",fr:"Le fer est l’un des éléments les plus abondants de la croûte terrestre.",kw:['plentiful|abundant|common|a lot of iron','earth|crust'],src:'v'},
+ {q:"What are polymers?",a:"Polymers are large molecules made of long chains of small repeating units called monomers. They can be natural (wool, silk, natural rubber) or synthetic (synthetic rubber, nylon, polystyrene).",fr:"Longues chaînes de monomères ; naturels ou synthétiques.",kw:['chains|chain','monomers|monomer|repeating unit|small unit','natural|synthetic'],src:'v'},
+ {q:"What are synthetic polymers primarily made up from?",a:"They are mainly made up of carbon and hydrogen (hydrocarbons). Plastics are a by-product of the petroleum (oil) industry, which makes them abundant and cheap.",fr:"Carbone et hydrogène (hydrocarbures), issus du pétrole.",kw:['carbon','hydrogen','petroleum|oil|crude'],src:'v'},
+ {q:"What are ceramics? What are their engineering properties?",a:"Ceramics are inorganic, non-metallic materials such as glass and clay. They are hard and wear-resistant, have a high compressive strength and a high melting point, are good thermal and electrical insulators and resist corrosion, but they are brittle (low tensile strength).",fr:"Matériaux inorganiques non métalliques (verre, argile) : durs, résistants en compression et à la chaleur, isolants, mais fragiles.",kw:['inorganic|non-metallic|non metallic|glass|clay','hard','brittle','compressive strength|compress','insulator|insulat','heat|temperature|melting'],src:'g'},
+ {q:"What was the first material humans learnt to transform to make objects?",a:"Clay. About 29,000 years ago people learnt to transform it with fire into decorative figures, and later into jugs and bowls.",fr:"L’argile, transformée par le feu il y a environ 29 000 ans.",kw:['clay','fire'],src:'v'},
+ {q:"Who were the first people to use glass for windows?",a:"The Romans. They mastered blown glass (glass is mainly made from sand) and were the first to use glass for windows.",fr:"Les Romains.",kw:['roman'],src:'v'},
+ {q:"What is a composite material?",a:"A composite material combines two or more different materials: a binder (the matrix) and a reinforcement.",fr:"Association d’au moins deux matériaux : une matrice (liant) + un renfort.",kw:['two or more|several|combin','matrix|binder','reinforcement|reinforce'],src:'v'},
+ {q:"What does concrete consist of?",a:"Concrete consists of cement, which is the matrix (binder), and stone or aggregate (sand, gravel), which is the reinforcement, mixed with water.",fr:"Ciment (matrice) + granulats/pierres (renfort) + eau.",kw:['cement','aggregate|stone|sand|gravel'],src:'v'},
+ {q:"What does fiber glass consist of?",a:"Fiber glass consists of thin glass fibres (the reinforcement) embedded in a polymer resin matrix, such as polyester or epoxy.",fr:"Fibres de verre noyées dans une résine polymère.",kw:['glass fib|glass fiber|glass fibre|fibres of glass|fibers of glass','resin|polymer|plastic|epoxy|polyester'],src:'g'},
+ {q:"What does carbon fiber consist of? What are its main mechanical properties?",a:"Carbon fiber (composite) consists of thin, strong crystalline filaments of carbon woven into a fabric and embedded in a polymer resin, usually epoxy. It has high stiffness, high tensile strength and a high strength-to-weight ratio (strong and lightweight).",fr:"Filaments de carbone dans une résine ; très rigide, très résistant, léger.",kw:['carbon','resin|polymer|epoxy|filament|fib','stiffness|stiff','strength|strong','lightweight|light|weight'],src:'c'},
+ {q:"When were steel bars first added to concrete to make reinforced concrete?",a:"Steel bars were first added to concrete in 1853.",fr:"En 1853.",kw:['1853'],src:'v'},
+ {q:"What is the effect of microstructural dislocations on steel properties?",a:"Dislocations allow planes of atoms to slip, which makes plastic deformation (ductility) possible. When dislocations multiply, pile up and get tangled, or are blocked by grain boundaries and alloying atoms, their movement becomes harder: the steel becomes stronger and harder but less ductile (strain hardening).",fr:"Elles permettent la déformation plastique ; quand leur mouvement est bloqué, l’acier devient plus résistant et plus dur, mais moins ductile.",kw:['slip / plastic deformation|slip|move|movement|plastic deformation|deform','strong|strength|hard','blocked / pile up|pile|tangle|block|hinder|obstruct|impede|harden'],src:'g'}
+];
+function viewVQ(){const A=S.get('vq',{});
+  sub().innerHTML=`<div class="card"><h3>🎬 Engineering materials — questions sur la vidéo <span class="tag">Exam</span></h3>
+  <p class="mut">Regarde la vidéo, réponds en anglais, puis « Vérifier ». L’appli cherche les mots-clés attendus dans ta réponse, puis tu compares avec la réponse modèle. Tes réponses restent enregistrées.<br>📹 = dit dans la vidéo · 📚 = dans ton PowerPoint · 💡 = connaissances générales (le sujet est traité dans la vidéo, vérifie la formulation).</p>
+  <div class="row"><a href="${VQ_URL}" target="_blank" rel="noopener"><button>▶ Regarder la vidéo (YouTube)</button></a><button class="ghost" onclick="startQuiz('mat','vq',0,'qcm')">🧠 Version QCM</button></div></div>`+
+  VQ.map((v,i)=>`<div class="card"><h3>${i+1}) ${esc(v.q)} <span title="source">${{v:'📹',c:'📚',g:'💡'}[v.src]}</span></h3>
+   <textarea id="vqa${i}" rows="3" oninput="vqSave(${i})" placeholder="Your answer in English…">${esc(A[i]||'')}</textarea>
+   <div class="row"><button onclick="vqCheck(${i})">Vérifier</button><button class="ghost" onclick="vqShow(${i})">Réponse modèle</button></div><div id="vqr${i}"></div></div>`).join('')+
+  `<div class="card"><h3>15) Complete the sentence beneath each picture.</h3><div class="shrow">${IMG.bcc[2]()}<div><p>a) A <input class="czi" id="v15a" size="22" autocomplete="off" spellcheck="false"> unit cell arrangement has an atom at each corner of the cube and one atom at the center.</p></div></div>
+   <div class="shrow" style="margin-top:12px">${IMG.fcc[2]()}<div><p>b) A <input class="czi" id="v15b" size="22" autocomplete="off" spellcheck="false"> unit cell arrangement has an atom at each corner of the cube and one atom at the center of each face.</p><p class="mut">⚠️ La partie b) n’était pas visible sur ta photo : c’est forcément l’autre arrangement « cubique » courant (FCC).</p></div></div>
+   <div class="row"><button onclick="vq15()">Vérifier</button><button class="ghost" onclick="$('#v15a').value='body-centered cubic';$('#v15b').value='face-centered cubic';vq15()">Solution</button></div><div class="res" id="v15r"></div></div>`}
+function vqSave(i){const A=S.get('vq',{});A[i]=$('#vqa'+i).value;S.set('vq',A)}
+function vqCheck(i){const v=VQ[i],t=' '+norm($('#vqa'+i).value)+' ';if(!t.trim()){$('#vqr'+i).innerHTML='<div class="fb bad">Écris d’abord ta réponse 🙂</div>';return}
+  const res=v.kw.map(k=>{const alts=k.split('|');return [alts[0],alts.some(a=>t.includes(norm(a)))]});const ok=res.filter(r=>r[1]).length;
+  $('#vqr'+i).innerHTML=`<div class="fb ${ok===res.length?'good':'bad'}"><b>Mots-clés : ${ok}/${res.length}</b> ${res.map(r=>`<span class="tag">${r[1]?'✅':'❌'} ${esc(r[0])}</span>`).join(' ')}<br><br><b>Réponse modèle :</b> ${esc(v.a)}<br><span class="mut">🇫🇷 ${esc(v.fr)}</span></div>`}
+function vqShow(i){const v=VQ[i];$('#vqr'+i).innerHTML=`<div class="fb good"><b>Réponse modèle :</b> ${esc(v.a)}<br><span class="mut">🇫🇷 ${esc(v.fr)}</span></div>`}
+function vq15(){const a=norm($('#v15a').value),b=norm($('#v15b').value);const ga=['body centered cubic','body centred cubic','bcc'].includes(a),gb=['face centered cubic','face centred cubic','fcc'].includes(b);
+  $('#v15a').classList.toggle('good',ga);$('#v15a').classList.toggle('bad',!ga);$('#v15b').classList.toggle('good',gb);$('#v15b').classList.toggle('bad',!gb);$('#v15r').textContent=`Score : ${(ga?1:0)+(gb?1:0)}/2`}
+const vqQ=()=>[
+ ['What was the first material humans learnt to transform (with fire)?','Clay',['Glass','Iron','Bronze']],
+ ['Who were the first people to use glass for windows?','The Romans',['The Greeks','The Egyptians','The Chinese']],
+ ['When were steel bars first added to concrete?','1853',['25 BC','1756','1920']],
+ ['Why are ferrous metals generally cheaper than non-ferrous metals?','Iron is one of the most plentiful elements in the Earth’s crust',['Iron is easier to recycle than copper','Ferrous metals need no alloying','Non-ferrous metals are heavier']],
+ ['In concrete, what is the matrix and what is the reinforcement?','Cement = matrix, aggregate (stone) = reinforcement',['Aggregate = matrix, cement = reinforcement','Water = matrix, sand = reinforcement','Steel = matrix, cement = reinforcement']],
+ ['Plastics are a by-product of…','the petroleum industry',['the steel industry','the glass industry','the paper industry']],
+ ['Fiber glass consists of…','glass fibres in a polymer resin',['carbon fibres in epoxy','sand and cement','glass and steel bars']],
+ ['A composite consists of…','a binder (matrix) and a reinforcement',['two metals melted together','a monomer and a polymer','a lattice and a grain']],
+ ['Glass is mainly made from…','sand',['clay','limestone only','iron ore']],
+ ['Ceramics are generally…','hard but brittle',['soft and ductile','good electrical conductors','malleable']],
+ ['A body-centered cubic unit cell has an atom at each corner and…','one atom at the center of the cube',['one atom at the center of each face','no other atom','three atoms in a middle layer']]
+].map((x,i)=>mcq('vq:'+i,'Vidéo materials',esc(x[0]),x[1],x[2]));
+
+function setThBtn(){const d=document.documentElement.dataset.theme==='dark';$('#thb').textContent=d?'☀️ Clair':'🌙 Sombre'}
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('at_theme',t)}catch(e){}setThBtn()}
+function toggleTheme(){setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');if(CUR.th==='home')viewHome()}
+setThBtn();
+/* =========================================================
+   FLOW CHART DES MATÉRIAUX (comme la feuille)
+   ========================================================= */
+// b:1 = case vide sur ta feuille
+const FCT={l:'Materials',c:[
+ {l:'Metals',c:[
+   {l:'Ferrous',b:1,c:[{items:['Steel']},{items:['Cast iron']}]},
+   {l:'Non-ferrous',b:1,c:[{l:'Light metals',c:[{items:['Aluminium','Titanium']}]},{l:'Heavy metals',b:1,c:[{items:['Manganese','Copper','Nickel']}]}]}]},
+ {l:'Non metals',c:[
+   {l:'Organic',b:1,c:[{l:'Polymers',c:[{l:'Natural',b:1,c:[{items:['Amber','Wool','Silk','Cellulose']}]},{l:'Synthetic',b:1,c:[{items:['Nylon','PVC','Polystyrene','Silicone']}]}]}]},
+   {l:'Inorganic',b:1,c:[{l:'Ceramics',c:[{items:['Glass','Clay']}]}]},
+   {l:'Composite',b:1,c:[{items:['Concrete']},{items:['Fiber glass']}]}]}]};
+const FC_ALT={'Non-ferrous':['nonferrous','non ferrous metals'],'Ferrous':['ferrous metals'],'Aluminium':['aluminum'],'Fiber glass':['fiberglass','fibreglass','fibre glass'],
+ 'Non metals':['nonmetals','non metal'],'Heavy metals':['heavy metal'],'Light metals':['light metal'],'Composite':['composites'],'Metals':['metal'],'Polymers':['polymer'],
+ 'Ceramics':['ceramic'],'Materials':['material'],'Natural':['natural polymers'],'Synthetic':['synthetic polymers'],'Cast iron':['castiron']};
+const FCW=108,FCG=10,FCR=80;
+let FCN=[],FCK=[];
+(function layout(){let slot=0,id=0;
+  function walk(n,d,par){n.id=id++;n.d=d;n.par=par;FCN.push(n);
+    if(n.c){n.c.forEach(ch=>walk(ch,d+1,n));n.x=(n.c[0].x+n.c[n.c.length-1].x)/2}else{n.x=slot*(FCW+FCG);slot++}
+    n.y=d*FCR;n.h=n.items?n.items.length*21+12:34;
+    if(n.items)n.items.forEach((t,k)=>FCK.push({key:n.id+'_'+k,ans:t,node:n,base:false}));else FCK.push({key:''+n.id,ans:n.l,node:n,base:!!n.b});}
+  walk(FCT,0,null);FCN.W=slot*(FCW+FCG)-FCG;FCN.H=Math.max(...FCN.map(n=>n.y+n.h));})();
+let FLS={mode:'sheet',n:8,keep:false,blanks:new Set()};
+function flDraw(){const B=FLS.blanks;
+  if(FLS.mode==='sheet')B.clear(),FCK.filter(k=>k.base).forEach(k=>B.add(k.key));
+  else if(FLS.mode==='all')B.clear(),FCK.forEach(k=>B.add(k.key));
+  else{B.clear();const pool=FCK.filter(k=>!(FLS.keep&&k.base));if(FLS.keep)FCK.filter(k=>k.base).forEach(k=>B.add(k.key));shuffle(pool).slice(0,Math.max(0,FLS.n-B.size)).forEach(k=>B.add(k.key))}}
+function flField(k){return FLS.blanks.has(k.key)?`<input class="fci" data-k="${k.key}" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter')flCheck()">`:`<span>${esc(k.ans)}</span>`}
+function flHTML(){const P=8;let lines='',boxes='';
+  FCN.forEach(n=>{if(n.par){const p=n.par,x1=p.x+FCW/2+P,y1=p.y+p.h+P,x2=n.x+FCW/2+P,y2=n.y+P-2;lines+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#fcar)"/>`}
+    const ks=FCK.filter(k=>k.node===n);
+    boxes+=`<div class="fcb${n.items?' it':''}" style="left:${n.x+P}px;top:${n.y+P}px;width:${FCW}px;min-height:${n.h}px">${ks.map(k=>`<div>${flField(k)}</div>`).join('')}</div>`});
+  return `<div class="fcw"><div class="fc" style="width:${FCN.W+2*P}px;height:${FCN.H+2*P}px"><svg width="${FCN.W+2*P}" height="${FCN.H+2*P}"><defs><marker id="fcar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mut)"/></marker></defs>${lines}</svg>${boxes}</div></div>`}
+function flRender(){const bl=FLS.blanks.size;
+  $('#flbox').innerHTML=`<div class="row" style="margin:0 0 8px"><span class="mut">Cases vides :</span>
+   <div class="seg"><button class="${FLS.mode==='sheet'?'on':''}" onclick="FLS.mode='sheet';flDraw();flRender()">📄 Comme ma feuille</button><button class="${FLS.mode==='random'?'on':''}" onclick="FLS.mode='random';flDraw();flRender()">🎲 Aléatoire</button><button class="${FLS.mode==='all'?'on':''}" onclick="FLS.mode='all';flDraw();flRender()">⬜ Tout vide</button></div>
+   ${FLS.mode==='random'?`<select style="width:auto;margin:0" onchange="FLS.n=+this.value;flDraw();flRender()">${[5,8,12,16,20,25].map(n=>`<option value="${n}"${FLS.n===n?' selected':''}>${n} cases</option>`).join('')}</select>
+   <label class="mut"><input type="checkbox" ${FLS.keep?'checked':''} onchange="FLS.keep=this.checked;flDraw();flRender()"> toujours inclure les cases de ma feuille</label>
+   <button class="ghost" onclick="flDraw();flRender()">🔄 Nouveau tirage</button>`:''}</div>
+   <div class="mut">${bl} case(s) à compléter. Tape en anglais (majuscules et accents ignorés), puis « Vérifier » ou Entrée.</div>
+   ${flHTML()}
+   <div class="row"><button onclick="flCheck()">Vérifier</button><button class="ghost" onclick="flSol()">Solution</button><button class="ghost" onclick="flRender()">Effacer</button></div><div class="res" id="flr"></div>`;
+  const f=document.querySelector('.fci');if(f)f.focus()}
+function flOk(inp){const k=FCK.find(x=>x.key===inp.dataset.k),v=norm(inp.value);if(!v)return false;
+  const cands=k.node.items?FCK.filter(x=>x.node===k.node&&FLS.blanks.has(x.key)):[k];
+  return cands.some(c=>[c.ans].concat(FC_ALT[c.ans]||[]).map(norm).includes(v))}
+function flCheck(){const ins=[...document.querySelectorAll('.fci')];let ok=0;const used=new Set();
+  ins.forEach(i=>{let g=flOk(i);const v=norm(i.value),grp=FCK.find(x=>x.key===i.dataset.k).node.id;if(g&&used.has(grp+'|'+v))g=false;if(g)used.add(grp+'|'+v);
+    i.classList.toggle('good',g);i.classList.toggle('bad',!g);if(g)ok++});
+  const p=ins.length?Math.round(100*ok/ins.length):0;$('#flr').textContent=`Score : ${ok}/${ins.length} ${p===100?'🏆':''}`;
+  const w=S.get('fcbest',0);if(ok===ins.length&&ins.length)S.set('fcbest',Math.max(w,ins.length))}
+function flSol(){document.querySelectorAll('.fci').forEach(i=>{if(!i.classList.contains('good'))i.value=FCK.find(x=>x.key===i.dataset.k).ans});flCheck()}
+function viewTree(){
+  sub().innerHTML=`<div class="card"><h3>🌳 Flow chart des matériaux <span class="tag">Exam</span></h3>
+  <p class="mut">Même schéma que ta feuille (exercice 18). « Comme ma feuille » vide les 8 cases que tu devais compléter ; « Aléatoire » vide des cases au hasard (catégories et exemples).</p>
+  <div id="flbox"></div></div>
+  <div class="card"><div class="row" style="margin:0"><button onclick="startQuiz('mat','classif',0,'qcm')">🧠 Quiz de classement</button></div></div>
+  <div class="card"><h3>Chemical properties</h3><p>${CHEM.map(c=>`<span class="tag">${c}</span>`).join(' ')}</p><p class="mut">Les propriétés mécaniques et physiques sont dans la fiche de cours (bloc 2).</p></div>`;
+  flDraw();flRender()}
+
+initNav();go('home');
+</script>
+</body>
+</html>
