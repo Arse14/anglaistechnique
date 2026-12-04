@@ -67,6 +67,7 @@ ul.tree{border:0;padding:0}
 .czi{border:0;border-bottom:2px solid var(--ac);background:var(--acs);color:var(--tx);border-radius:4px 4px 0 0;padding:1px 4px;margin:0 2px}
 .czi.good{border-color:var(--ok);background:var(--oks)}.czi.bad{border-color:var(--ko);background:var(--kos)}
 ol.plan li{margin:5px 0}
+.imgin{margin:2px 0 0!important}.imgin.good{border-color:var(--ok);background:var(--oks)}.imgin.bad{border-color:var(--ko);background:var(--kos)}
 .fcw{overflow-x:auto;margin:8px 0;padding-bottom:4px}.fc{position:relative;margin:0 auto}.fc svg{position:absolute;left:0;top:0}.fc line{stroke:var(--mut);stroke-width:1.3}
 .fcb{position:absolute;background:var(--card);border:1.5px solid var(--bd);border-radius:6px;padding:5px 4px;text-align:center;font-size:14px;display:flex;flex-direction:column;justify-content:center;gap:2px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .fcb.it{background:var(--bg)}
@@ -816,9 +817,20 @@ const IMG=Object.fromEntries(IMGS.map(x=>[x[0],x]));
 const imgQ=th=>IMGS.filter(x=>x[1]===th).map(([id,t,fn,a,fr,q,g,alt])=>mcq('i:'+id,'Image',`<div class="qimg">${fn()}</div>${esc(q)}`,a,distract(g,3,[a]),{typed:alt||[a],expl:a+' = '+fr,speak:a}));
 const fig=(id,cap)=>`<figure>${IMG[id][2]()}<figcaption>${cap===false?'':esc(cap||IMG[id][3])}</figcaption></figure>`;
 function viewImg(th){const L=IMGS.filter(x=>x[1]===th);
-  sub().innerHTML=`<div class="card"><h3>🖼️ Images : de quoi s’agit-il ?</h3><p class="mut">Comme sur tes feuilles : regarde chaque dessin, dis le mot en anglais, puis touche « ❓ » pour vérifier.</p>
-  <div class="row"><button onclick="startQuiz('${th}','img',0,'qcm')">🧠 Quiz images (QCM)</button><button class="ghost" onclick="startQuiz('${th}','img',0,'saisie')">⌨️ Écrire le mot</button></div></div>
-  <div class="gal">${L.map(x=>`<div class="card">${x[2]()}<div class="mut" style="margin:6px 0 4px">${esc(x[5])}</div><span class="tn" onclick="this.innerHTML='<b>${esc(x[3]).replace(/'/g,'&#39;')}</b> — ${esc(x[4]).replace(/'/g,'&#39;')}'">❓ révéler</span></div>`).join('')}</div>`}
+  sub().innerHTML=`<div class="card"><h3>🖼️ Images : de quoi s’agit-il ?</h3><p class="mut">Comme sur tes feuilles : regarde chaque dessin, écris le mot en anglais puis « Valider » (ou Entrée). Le terme s’affiche avec la correction. « ❓ » = je ne sais pas.</p>
+  <div class="row"><button onclick="startQuiz('${th}','img',0,'qcm')">🧠 Quiz images (QCM)</button><button class="ghost" onclick="startQuiz('${th}','img',0,'saisie')">⌨️ Écrire le mot (une par une)</button><button class="ghost" onclick="viewImg('${th}')">🔄 Tout effacer</button><span class="res" id="imgsc"></span></div></div>
+  <div class="gal">${L.map(x=>`<div class="card">${x[2]()}<div class="mut" style="margin:6px 0 4px">${esc(x[5])}</div>
+   <input type="text" class="imgin" id="ii_${x[0]}" placeholder="Le mot en anglais…" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter')imgCheck('${x[0]}')">
+   <div class="row" style="margin:4px 0 0"><button onclick="imgCheck('${x[0]}')">Valider</button><button class="ghost" onclick="imgCheck('${x[0]}',true)">❓</button></div><div id="ir_${x[0]}"></div></div>`).join('')}</div>`;imgScore()}
+const IMGRES={};
+function imgCheck(id,giveUp){const x=IMG[id],inp=$('#ii_'+id),v=norm(inp.value);if(!giveUp&&!v){inp.focus();return}
+  const ok=!giveUp&&(x[7]||[x[3]]).concat([x[3]]).map(norm).includes(v);IMGRES[id]=ok;
+  inp.classList.toggle('good',ok);inp.classList.toggle('bad',!ok);inp.disabled=true;inp.nextElementSibling.querySelectorAll('button').forEach(b=>b.disabled=true);
+  $('#ir_'+id).innerHTML=`<div class="fb ${ok?'good':'bad'}" style="margin-top:6px">${ok?'✅':'❌'} <b>${esc(x[3])}</b> — ${esc(x[4])}</div>`;
+  const w=S.get('wrong',{});if(ok)delete w['i:'+id];else w['i:'+id]=1;S.set('wrong',w);imgScore();
+  const nx=[...document.querySelectorAll('.imgin')].find(e=>!e.disabled);if(nx&&!giveUp)nx.focus({preventScroll:true})}
+function imgScore(){const ins=[...document.querySelectorAll('.imgin')],done=ins.filter(i=>i.disabled),ok=done.filter(i=>i.classList.contains('good')).length;
+  const e=$('#imgsc');if(e)e.textContent=done.length?`Score : ${ok}/${done.length} (sur ${ins.length})`:''}
 
 /* =========================================================
    QUESTIONS VIDÉO « Engineering materials » (examen)
