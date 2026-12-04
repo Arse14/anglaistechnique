@@ -1,0 +1,49 @@
+name: Release
+
+# Publie la release GitHub (tag vX.Y.Z + Anglais-technique.html) quand le fichier
+# VERSION change sur main. Nouvelle version : modifier VERSION (ex. 1.1.0), commit, push.
+# Peut aussi être lancé à la main : onglet Actions > Release > Run workflow.
+on:
+  push:
+    branches: [main]
+    paths: ['VERSION']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lire la version
+        id: v
+        run: echo "tag=v$(tr -d ' \r\n' < VERSION)" >> "$GITHUB_OUTPUT"
+
+      - name: Release déjà publiée ?
+        id: chk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.v.outputs.tag }}" >/dev/null 2>&1; then
+            echo "exists=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Préparer le fichier
+        if: steps.chk.outputs.exists != '1'
+        run: cp index.html Anglais-technique.html
+
+      - name: Publier la release
+        if: steps.chk.outputs.exists != '1'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.v.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Anglais technique – Révisions ${{ steps.v.outputs.tag }}
+          make_latest: true
+          files: Anglais-technique.html
+          body: |
+            **Installation :** télécharge **Anglais-technique.html** ci-dessous, puis double-clique dessus.
+            Aucune installation, fonctionne hors-ligne, sur PC comme sur téléphone.
