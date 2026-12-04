@@ -4,8 +4,10 @@ Appli de révision d'anglais technique (école d'ingénieur, FOAD) en **un seul 
 
 ## Utilisation
 
-1. Va dans **Releases** (à droite sur la page du dépôt) et télécharge `Anglais-technique.html`.
-2. Double-clique sur le fichier : il s'ouvre dans ton navigateur.
+1. Télécharge **`Anglais-technique.html`** :
+   - version figée v1.0.0 : branche [`release-v1.0.0`](../../tree/release-v1.0.0) → ouvre le fichier puis bouton **Download raw file** (⬇) ;
+   - ou toute la version en ZIP : [release-v1.0.0.zip](../../archive/refs/heads/release-v1.0.0.zip).
+2. Double-clique sur le fichier : il s'ouvre dans ton navigateur, sans installation.
 
 La progression (flashcards connues, erreurs, réponses aux questions vidéo, thème) est enregistrée dans le navigateur de l'appareil.
 
